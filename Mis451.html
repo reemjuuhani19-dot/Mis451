@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>بوابة دراسة الاتصالات والشبكات لبيانات الأعمال — MIS451</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style palette: warm stone-white paper & crisp white dossier cards */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fceceb;
+      --on-error: #ffffff;
+
+      /* Semantic tokens harmonized with Briefing */
+      --positive: #2b6e52;
+      --positive-soft: #e7f3ed;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Arabic first per RTL guidelines) */
+      --font-headline: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-rule: 1px solid var(--control-border);
+      --heading-tracking: 0;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header & Section Bar (Briefing treatment #1 & #2) */
+    .masthead {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .dossier-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .masthead-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Primary View Navigation */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-container-high);
+    }
+
+    .nav-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .nav-tab .badge-count {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .nav-tab.is-active .badge-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary-container);
+    }
+
+    .btn-danger {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error-soft);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* KPI Strip + Term of the Day Asymmetric Row */
+    .top-dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-card.is-lead {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill.is-done {
+      background: var(--positive);
+    }
+
+    /* Term of the Day Card */
+    .term-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .term-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .term-ar {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .term-en {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .term-def {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .term-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .chip-amber {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .chip-pine {
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .chip-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .field-select {
+      padding-left: var(--space-xl);
+    }
+
+    /* 15 Chapters Grid */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .chapter-card-wrap {
+      container-type: inline-size;
+    }
+
+    .chapter-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-card:hover {
+      border-color: var(--secondary);
+    }
+
+    .chapter-card.is-completed {
+      border-right: 4px solid var(--positive);
+    }
+
+    .chapter-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .chapter-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0 0;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .chapter-card-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .chapter-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .chapter-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Chapter Detail Workspace */
+    .workspace-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .workspace-header-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .workspace-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .content-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .summary-content h3 {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+
+    .summary-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .summary-content p {
+      margin: 0 0 var(--space-sm);
+      max-width: 68ch;
+    }
+
+    .summary-content ul {
+      margin: 0 0 var(--space-md);
+      padding-right: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface-container-low);
+      margin: var(--space-sm) 0;
+    }
+
+    .dossier-table th {
+      text-align: right;
+      font-weight: 700;
+      padding: var(--space-sm);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .dossier-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Solved Example Box */
+    .example-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-right: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .example-steps {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz & Exam Question Cards */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-option-btn {
+      min-height: 44px;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .quiz-option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .feedback-note {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+
+    .feedback-note.is-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-right: 3px solid var(--positive);
+    }
+
+    .feedback-note.is-error {
+      background: var(--error-soft);
+      color: var(--error);
+      border-right: 3px solid var(--error);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .diagram-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Exam & Mistakes Views */
+    .exam-setup-bar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .mistake-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-right: 4px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* Toast / Inline status */
+    .status-toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .status-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    @container (max-width: 340px) {
+      .chapter-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-dashboard-grid,
+      .workspace-grid,
+      .exam-setup-bar {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        width: 100%;
+      }
+      .nav-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-right">
+          <span class="dossier-pill">ملف المقرر • <bdi dir="ltr">MIS451</bdi></span>
+          <span class="dossier-meta">الاتصالات والشبكات لبيانات الأعمال • 15 شابتر تفاعلي</span>
+        </div>
+        <button type="button" id="reset-progress-btn" class="btn btn-sm" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>إعادة ضبط التقدم</span>
+        </button>
+      </div>
+
+      <div class="masthead-main">
+        <div>
+          <h1 class="title">بوابة دراسة الاتصالات والشبكات لبيانات الأعمال</h1>
+          <p class="standfirst">مرجع تفاعلي متكامل للشباتر الـ 15: ملخصات مركّزة، أمثلة محلولة، اختبارات قصيرة، وبنك للأخطاء.</p>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="التنقل الرئيسي">
+        <div class="nav-tabs">
+          <button type="button" id="nav-overview" class="nav-tab is-active" onclick="switchView('overview')">
+            <i data-lucide="layout-grid" width="18" height="18" aria-hidden="true"></i>
+            <span>الشباتر الـ 15</span>
+          </button>
+          <button type="button" id="nav-chapter" class="nav-tab" onclick="switchView('chapter')">
+            <i data-lucide="book-open" width="18" height="18" aria-hidden="true"></i>
+            <span>قاعة الدرس</span>
+          </button>
+          <button type="button" id="nav-exam" class="nav-tab" onclick="switchView('exam')">
+            <i data-lucide="clipboard-check" width="18" height="18" aria-hidden="true"></i>
+            <span>الاختبار التجريبي الشامل</span>
+          </button>
+          <button type="button" id="nav-mistakes" class="nav-tab" onclick="switchView('mistakes')">
+            <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+            <span>سجل الأخطاء</span>
+            <span id="nav-mistakes-badge" class="badge-count">0</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: OVERVIEW (KPIs + Term of the Day + 15 Chapters) -->
+    <main id="view-overview">
+      <section class="top-dashboard-grid" aria-label="مؤشرات التقدم ومصطلح اليوم">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <article class="figure-card is-lead">
+            <div class="kpi-label">
+              <span>نسبة الإنجاز الكلي</span>
+              <i data-lucide="trending-up" width="16" height="16" aria-hidden="true"></i>
+            </div>
+            <div id="kpi-overall-pct" class="kpi-value">0%</div>
+            <div class="progress-track">
+              <div id="kpi-overall-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div class="kpi-sub">محسوبة من إتمام الشباتر والاختبارات القصيرة</div>
+          </article>
+
+          <article class="figure-card">
+            <div class="kpi-label">
+              <span>الشباتر المنجزة</span>
+              <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            </div>
+            <div id="kpi-completed-count" class="kpi-value">0 / 15</div>
+            <div id="kpi-quiz-avg" class="kpi-sub">متوسط الاختبارات القصيرة: —</div>
+          </article>
+
+          <article class="figure-card">
+            <div class="kpi-label">
+              <span>الستريك الدراسي</span>
+              <i data-lucide="flame" width="16" height="16" aria-hidden="true"></i>
+            </div>
+            <div id="kpi-streak-days" class="kpi-value">0 أيام</div>
+            <div id="kpi-streak-hint" class="kpi-sub">ابدئي أول درس أو اختبار لتسجيل اليوم الأول</div>
+          </article>
+
+          <article class="figure-card">
+            <div class="kpi-label">
+              <span>أخطاء بانتظار المراجعة</span>
+              <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
+            </div>
+            <div id="kpi-mistakes-count" class="kpi-value">0</div>
+            <div class="kpi-sub">تُحفظ تلقائياً عند الإجابة الخاطئة</div>
+          </article>
+        </div>
+
+        <!-- Term of the Day Card -->
+        <aside class="term-card" aria-label="مصطلح اليوم">
+          <div class="term-head">
+            <span class="dossier-pill">مصطلح اليوم</span>
+            <button type="button" id="btn-next-term" class="btn btn-sm" onclick="cycleTermOfDay()">
+              <i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i>
+              <span>تغيير المصطلح</span>
+            </button>
+          </div>
+          <div class="term-title-group">
+            <h2 id="term-title" class="term-ar">—</h2>
+            <span id="term-en" class="term-en"><bdi dir="ltr">—</bdi></span>
+          </div>
+          <p id="term-def" class="term-def">—</p>
+          <p id="term-example" class="kpi-sub" style="margin:0;">—</p>
+          <div class="term-footer">
+            <span id="term-chapter" class="chip-amber">—</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Filters for the 15 Chapters -->
+      <section style="margin-top: var(--space-xl);" aria-label="تصفية الشباتر">
+        <div class="section-header-row">
+          <h2 class="section-heading">خطة المنهج الكاملة — 15 شابتر</h2>
+          <span class="dossier-meta">اضغطي على أي شابتر لفتح الملخص والمثال المحلول والاختبار القصير</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="chapter-search">ابحثي في الشباتر والمفاهيم</label>
+            <input type="search" id="chapter-search" class="field-input" placeholder="مثال: OSI، Ethernet، ASCII، IP، CSMA/CD..." oninput="renderChaptersGrid()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="unit-filter">تصفية حسب المحور</label>
+            <select id="unit-filter" class="field-select" onchange="renderChaptersGrid()">
+              <option value="all">جميع المحاور (15 شابتر)</option>
+              <option value="intro">المقدمة ونماذج الشبكات (1–2)</option>
+              <option value="app">طبقة التطبيقات (3–4)</option>
+              <option value="phys">الطبقة الفيزيائية (5–6)</option>
+              <option value="datalink">طبقة ربط البيانات (7–9)</option>
+              <option value="nettrans">طبقات الشبكة والنقل (10–13)</option>
+              <option value="lan">الشبكات المحلية (14–15)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="status-filter">حالة الإنجاز</label>
+            <select id="status-filter" class="field-select" onchange="renderChaptersGrid()">
+              <option value="all">الكل</option>
+              <option value="todo">لم يبدأ بعد</option>
+              <option value="inprogress">قيد الدراسة</option>
+              <option value="done">منجز بالكامل</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15 Chapters Grid -->
+      <section style="margin-top: var(--space-md);" aria-label="بطاقات الشباتر">
+        <div id="chapters-grid" class="chapters-grid"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: CHAPTER STUDY WORKSPACE -->
+    <section id="view-chapter" class="workspace-shell hidden" aria-label="قاعة دراسة الشابتر">
+      <div class="workspace-header-card">
+        <div class="workspace-nav-row">
+          <button type="button" class="btn btn-sm" onclick="switchView('overview')">
+            <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            <span>العودة لقائمة الشباتر</span>
+          </button>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            <button type="button" id="chap-prev-btn" class="btn btn-sm" onclick="navigateChapter(-1)">الشابتر السابق</button>
+            <button type="button" id="chap-next-btn" class="btn btn-sm" onclick="navigateChapter(1)">الشابتر التالي</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:var(--space-md);">
+          <div style="display:grid; gap:var(--space-xs);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+              <span id="chap-badge" class="dossier-pill">شابتر 01</span>
+              <span id="chap-breadcrumb" class="chip-slate">المقدمة</span>
+            </div>
+            <h2 id="chap-title" class="section-heading" style="font-size:var(--display-size);">—</h2>
+          </div>
+
+          <div style="min-width:220px; display:grid; gap:var(--space-xs);">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+              <span>تقدم هذا الشابتر</span>
+              <span id="chap-progress-text" class="dossier-meta">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="chap-progress-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+            <button type="button" id="chap-complete-btn" class="btn btn-primary btn-sm" onclick="toggleCurrentChapterDone()">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>تحديد الشابتر كمنجز</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left/Main Column: Comprehensive Summary + Diagram + Solved Example -->
+        <div style="display:grid; gap:var(--space-lg);">
+          <article class="content-panel">
+            <div class="section-header-row" style="margin-bottom:0;">
+              <h3 class="section-heading">الملخص الشامل للدرس</h3>
+              <button type="button" id="chap-mark-read-btn" class="btn btn-sm" onclick="toggleStepFlag('summaryRead')">
+                <i data-lucide="book-check" width="16" height="16" aria-hidden="true"></i>
+                <span>تمت قراءة الملخص</span>
+              </button>
+            </div>
+            <div id="chap-summary-body" class="summary-content"></div>
+            <div id="chap-diagram-wrap" class="diagram-frame hidden"></div>
+          </article>
+
+          <!-- Solved Example -->
+          <article class="example-box">
+            <div class="section-header-row" style="margin-bottom:0;">
+              <h3 class="section-heading">مثال محلول وتطبيق عملي</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                <button type="button" id="chap-example-toggle" class="btn btn-gold btn-sm" onclick="toggleExampleSteps()">
+                  <i data-lucide="eye" width="16" height="16" aria-hidden="true"></i>
+                  <span>إظهار / إخفاء خطوات الحل</span>
+                </button>
+                <button type="button" id="chap-mark-ex-btn" class="btn btn-sm" onclick="toggleStepFlag('exampleDone')">
+                  <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+                  <span>تمت مراجعة المثال</span>
+                </button>
+              </div>
+            </div>
+            <div id="chap-example-given"></div>
+            <div id="chap-example-steps" class="example-steps"></div>
+            <div id="chap-example-answer" class="aside-box"></div>
+          </article>
+        </div>
+
+        <!-- Right/Side Column: Interactive Chapter Quiz -->
+        <aside class="content-panel" aria-label="الاختبار القصير للشابتر">
+          <div class="section-header-row" style="margin-bottom:0;">
+            <div>
+              <h3 class="section-heading">الاختبار القصير</h3>
+              <span class="dossier-meta">تحقق فوري + حفظ الأخطاء تلقائياً</span>
+            </div>
+            <span id="chap-quiz-score" class="chip-slate">0 / 0</span>
+          </div>
+          <div id="chap-quiz-list" style="display:grid; gap:var(--space-md);"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COMPREHENSIVE PRACTICE EXAM -->
+    <section id="view-exam" class="workspace-shell hidden" aria-label="الاختبار التجريبي الشامل">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-heading">الاختبار التجريبي الشامل للمادة</h2>
+          <p class="standfirst" style="font-size:0.95rem;">اختبري جاهزيتك في جميع موضوعات <bdi dir="ltr">MIS451</bdi> مع تتبع تلقائي للأخطاء.</p>
+        </div>
+      </div>
+
+      <div class="exam-setup-bar">
+        <div class="field-group">
+          <label class="field-label" for="exam-unit-select">نطاق الاختبار</label>
+          <select id="exam-unit-select" class="field-select">
+            <option value="all">اختبار شامل لجميع الشباتر (1–15)</option>
+            <option value="intro">المحور الأول: المقدمة ونماذج الشبكات (1–2)</option>
+            <option value="app">المحور الثاني: طبقة التطبيقات (3–4)</option>
+            <option value="phys">المحور الثالث: الطبقة الفيزيائية (5–6)</option>
+            <option value="datalink">المحور الرابع: طبقة ربط البيانات (7–9)</option>
+            <option value="nettrans">المحور الخامس: طبقات الشبكة والنقل (10–13)</option>
+            <option value="lan">المحور السادس: الشبكات المحلية (14–15)</option>
+            <option value="mistakes">إعادة اختبار الأخطاء المحفوظة فقط</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="exam-count-select">عدد الأسئلة</label>
+          <select id="exam-count-select" class="field-select">
+            <option value="10">10 أسئلة سريعة</option>
+            <option value="20" selected>20 سؤالاً متوازناً</option>
+            <option value="30">30 سؤالاً شاملاً</option>
+          </select>
+        </div>
+        <button type="button" id="exam-start-btn" class="btn btn-primary" onclick="startComprehensiveExam()">
+          <i data-lucide="play" width="17" height="17" aria-hidden="true"></i>
+          <span>بدء الاختبار</span>
+        </button>
+      </div>
+
+      <div id="exam-active-panel" class="content-panel hidden">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <span id="exam-progress-label" class="dossier-pill">السؤال 1 من 20</span>
+          <div style="flex:1 1 200px; max-width:360px;">
+            <div class="progress-track">
+              <div id="exam-progress-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="exam-question-box"></div>
+      </div>
+
+      <div id="exam-results-panel" class="content-panel hidden">
+        <div class="section-header-row">
+          <h3 class="section-heading">نتيجة الاختبار التجريبي</h3>
+          <span id="exam-final-score" class="dossier-pill">0 / 0</span>
+        </div>
+        <div id="exam-review-list" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MISTAKES REVIEW BANK -->
+    <section id="view-mistakes" class="workspace-shell hidden" aria-label="سجل الأخطاء للمراجعة">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-heading">سجل الأخطاء المحفوظة للمراجعة</h2>
+          <p class="standfirst" style="font-size:0.95rem;">أي سؤال تُخطئين فيه في الاختبارات القصيرة أو الاختبار الشامل يُحفظ هنا لتتمكني من مراجعته وإعادة حله.</p>
+        </div>
+        <button type="button" id="mistakes-clear-btn" class="btn btn-danger btn-sm" onclick="clearAllMistakes(this)">
+          <i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i>
+          <span>مسح سجل الأخطاء</span>
+        </button>
+      </div>
+
+      <div class="filter-toolbar" style="grid-template-columns: minmax(0, 1fr);">
+        <div class="field-group">
+          <label class="field-label" for="mistakes-filter-select">تصفية الأخطاء حسب المحور</label>
+          <select id="mistakes-filter-select" class="field-select" onchange="renderMistakesView()">
+            <option value="all">جميع المحاور</option>
+            <option value="intro">المقدمة ونماذج الشبكات (1–2)</option>
+            <option value="app">طبقة التطبيقات (3–4)</option>
+            <option value="phys">الطبقة الفيزيائية (5–6)</option>
+            <option value="datalink">طبقة ربط البيانات (7–9)</option>
+            <option value="nettrans">طبقات الشبكة والنقل (10–13)</option>
+            <option value="lan">الشبكات المحلية (14–15)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="mistakes-list" style="display:grid; gap:var(--space-md);"></div>
+      <div id="mistakes-empty-state" class="empty-state hidden">
+        <i data-lucide="sparkles" width="32" height="32" aria-hidden="true"></i>
+        <h3 class="section-heading">سجل الأخطاء فارغ حالياً</h3>
+        <p style="margin:0; max-width:52ch; color:var(--on-surface-variant);">لم تُسجَّل أي أخطاء بعد، أو أنكِ أتقنتِ جميع الأسئلة السابقة. ابدئي الاختبارات القصيرة أو الاختبار التجريبي الشامل لاختبار فهمك.</p>
+        <button type="button" class="btn btn-primary" onclick="switchView('exam')">انتقلي إلى الاختبار الشامل</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>مادة الاتصالات والشبكات لبيانات الأعمال (<bdi dir="ltr">MIS451</bdi>) — مبني استناداً إلى ملف المقرر الدراسي.</span>
+      <span>يتم حفظ التقدم والستريك وسجل الأخطاء تلقائياً عبر نظام حفظ الجلسات.</span>
+    </footer>
+  </div>
+
+  <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA: 15 CHAPTERS + SOLVED EXAMPLES + QUIZZES (MIS451)
+    // =========================================================================
+    const UNIT_LABELS = {
+      intro: `المقدمة ونماذج الشبكات`,
+      app: `طبقة التطبيقات`,
+      phys: `الطبقة الفيزيائية`,
+      datalink: `طبقة ربط البيانات`,
+      nettrans: `طبقات الشبكة والنقل`,
+      lan: `الشبكات المحلية`
+    };
+
+    const TERMS_BANK = [
+      {
+        ar: `إطار إيثرنت (وحدة بيانات البروتوكول لربط البيانات)`,
+        en: `Ethernet Frame (Data Link PDU)`,
+        chapter: `شابتر 02 و 07`,
+        def: `وحدة البيانات التي تنشئها طبقة ربط البيانات عبر تغليف حزمة طبقة الشبكة (IP) بإضافة علامات البدء والإيقاف ومعلومات التحقق من الأخطاء.`,
+        example: `يحتوي إطار Ethernet على حزمة IP، التي تحوي مقطع TCP، الذي يحوي رسالة HTTP.`
+      },
+      {
+        ar: `نموذج الترابط للأنظمة المفتوحة`,
+        en: `OSI Model (7 Layers)`,
+        chapter: `شابتر 02`,
+        def: `إطار عمل معياري أنشأته منظمة ISO عام 1984 لمعايير شبكات الحاسب، ويقسم الاتصال الشبكي إلى 7 طبقات متدرجة لتسهيل التنفيذ والتطوير.`,
+        example: `تبدأ من الطبقة الفيزيائية (1) وتنتهي بطبقة التطبيقات (7).`
+      },
+      {
+        ar: `نموذج الإنترنت`,
+        en: `Internet Model (TCP/IP — 5 Layers)`,
+        chapter: `شابتر 02`,
+        def: `نموذج شبكي من 5 طبقات أنشأته وكالة DARPA في بداية السبعينيات لحل مشكلة تنوع عتاد الشبكات المختلفة وتوحيد الاتصال بينها.`,
+        example: `طبقاته الخمس: التطبيقات، النقل، الشبكة، ربط البيانات، والفيزيائية.`
+      },
+      {
+        ar: `الوصول المتعدد بحساس الناقل مع اكتشاف الاصطدام`,
+        en: `CSMA/CD`,
+        chapter: `شابتر 14`,
+        def: `تقنية تحكم بالوصول إلى الوسائط قائمة على التنازع (Contention-based MAC) تستخدمها شبكات Wired Ethernet لمنع تصادم الإشارات أو التعافي منه عند اشتراك عدة أجهزة في نفس الدائرة.`,
+        example: `يستمع الجهاز للناقل قبل الإرسال، وإذا حدث اصطدام يتوقف لفترة عشوائية ثم يعيد الإرسال.`
+      },
+      {
+        ar: `التبديل بالقطع المباشر`,
+        en: `Cut-Through Switching`,
+        chapter: `شابتر 14`,
+        def: `آلية في المحولات (Switches) تقرأ وتخزن أول 64 بايت فقط من الإطار (معلومات الرأس)، وإذا كانت سليمة يبدأ المحول بالإرسال فوراً دون انتظار باقي الإطار.`,
+        example: `يقلل زمن التأخير (Latency) مقارنة بطريقة التخزين والتمرير (Store-and-Forward).`
+      },
+      {
+        ar: `إنترنت الأشياء`,
+        en: `Internet of Things / Web of Things`,
+        chapter: `شابتر 01`,
+        def: `امتداد شبكة الإنترنت لترتبط بمكونات الحياة اليومية غير الحاسوبية مثل أجهزة المطبخ والأبواب والسيارات ذاتية القيادة والمستشعرات.`,
+        example: `تحكم ذكي في الأبواب أو أنظمة المطبخ عبر الشبكة.`
+      },
+      {
+        ar: `نظام الترميز القياسي الأمريكي ASCII`,
+        en: `USASCII (7-bit / 8-bit)`,
+        chapter: `شابتر 05`,
+        def: `أكثر أنظمة الترميز شيوعاً في اتصالات البيانات؛ يمثل الحروف بأكواد ثنائية من 7 بت (128 حرفاً) أو 8 بت (256 حرفاً).`,
+        example: `عدد التركيبات الممكنة لنظام 7 بت يساوي 2^7 = 128 حرفاً.`
+      },
+      {
+        ar: `الترميز الموحد Unicode`,
+        en: `UTF-8 & UTF-16`,
+        chapter: `شابتر 05`,
+        def: `مخطط ترميز عالمي يدعم لغات العالم كافة؛ يستخدم UTF-8 ثمانية بتات (متوافق مع ASCII)، بينما يستخدم UTF-16 في Windows ستة عشر بتاً (2 بايت) لكل حرف.`,
+        example: `يمكّن UTF-16 من تمثيل الحروف العربية والصينية والسيريلية.`
+      },
+      {
+        ar: `مزودو خدمات التطبيقات`,
+        en: `Application Service Providers (ASPs)`,
+        chapter: `شابتر 01 و 04`,
+        def: `جهات توفر خدمات معلوماتية وتطبيقات أعمال (مثل الحجوزات، المرتبات، والمحاسبة) عبر الشبكة مقابل اشتراك على غرار خدمات الكهرباء والماء.`,
+        example: `نواة نموذج البرمجيات كخدمة (SaaS) والحوسبة السحابية.`
+      },
+      {
+        ar: `التحكم بالتدفق والخطأ عبر الإقرار`,
+        en: `ARQ (Stop-and-Wait / Continuous)`,
+        chapter: `شابتر 08`,
+        def: `آلية في طبقة ربط البيانات تطلب فيها محطة الاستقبال إعادة إرسال الإطار التالف أو المفقود باستخدام رسائل ACK و NAK.`,
+        example: `في Stop-and-Wait ينتظر المرسل إقرار الاستلام قبل إرسال الإطار التالي.`
+      },
+      {
+        ar: `بروتوكول المصافحة الثلاثية`,
+        en: `TCP 3-Way Handshake`,
+        chapter: `شابتر 12`,
+        def: `آلية إنشاء اتصال موثوق في طبقة النقل عبر ثلاث رسائل متبادلة: SYN ثم SYN-ACK ثم ACK قبل بدء نقل البيانات.`,
+        example: `يضمن جاهزية العميل والخادم لتبادل مقاطع TCP دون فقدان.`
+      },
+      {
+        ar: `تحديد حدود الرسالة`,
+        en: `Message Delineation`,
+        chapter: `شابتر 07`,
+        def: `وظيفة أساسية لطبقة ربط البيانات تحدد موضع بداية الرسالة ونهايتها ومواقع الحقول الداخلية مثل حقل التحقق من الأخطاء داخل الإطار.`,
+        example: `تسمح للمستقبل بفصل الرأس والحمولة وذيل التحقق من الخطأ بدقة.`
+      }
+    ];
+
+    const CHAPTERS_DATA = [
+      {
+        id: 1,
+        unit: `intro`,
+        title: `مقدمة عن الشبكات والاتصالات لبيانات الأعمال (الجزء الأول)`,
+        shortDesc: `مفهوم شبكات الاتصالات والحاسب، فوائدها، أنواعها الجغرافية، والإنترنت والإنترانت والإكسترانت، والاتجاهات الحديثة.`,
+        summaryHtml: `
+          <h3>1. شبكات الاتصالات وشبكات الحاسب</h3>
+          <p>تمثل <strong>شبكات الاتصالات</strong> البنية الأساسية لتبادل الصوت والبيانات والفيديو عبر المسافات، بينما تربط <strong>شبكات الحاسب</strong> أجهزة الحاسب والمستخدمين لمشاركة الموارد والبيانات والتطبيقات بكفاءة عالية.</p>
+          <ul>
+            <li><strong>فوائد شبكات الحاسب:</strong> مشاركة الأجهزة (كالطابعات والخوادم)، مشاركة البيانات والملفات الفورية، خفض التكاليف التشغيلية، وتسهيل التواصل والعمل التعاوني.</li>
+            <li><strong>التصنيف بحسب النطاق الجغرافي:</strong> الشبكة المحلية (<bdi dir="ltr">LAN</bdi>) داخل مبنى أو حرم جامعي، شبكة العمود الفقري (<bdi dir="ltr">BN</bdi>) للربط بين المباني، الشبكة الحضرية (<bdi dir="ltr">MAN</bdi>) على مستوى مدينة، والشبكة الواسعة (<bdi dir="ltr">WAN</bdi>) بين المدن والدول.</li>
+            <li><strong>الإنترنت والإنترانت والإكسترانت:</strong> الإنترنت شبكة عامة عالمية، بينما <strong>الإنترانت (<bdi dir="ltr">Intranet</bdi>)</strong> شبكة خاصة داخل المنظمة لموظفيها فقط، و<strong>الإكسترانت (<bdi dir="ltr">Extranet</bdi>)</strong> امتداد آمن للإنترانت يمنح الشركاء والموردين والعملاء وصولاً محدوداً لبيانات العمل.</li>
+          </ul>
+          <h3>2. سياسة إحضار الجهاز الشخصي (<bdi dir="ltr">BYOD</bdi>) والأمان</h3>
+          <p>أصبح الموظفون يستخدمون حواسيبهم المحمولة وهواتفهم الشخصية للدخول إلى موارد الشركة وبياناتها، مما استدعى حلول أمان متقدمة للموظف والشركة:</p>
+          <ul>
+            <li>تثبيت تطبيقات لإدارة الوصول والتحكم في بيانات الشركة على الأجهزة الشخصية.</li>
+            <li>منع الأجهزة المفقودة أو المسروقة من الدخول على الشبكة المؤسسية.</li>
+            <li>القدرة على التخلص من بيانات الشركة أو نقلها عن بُعد (<bdi dir="ltr">Remote Wipe</bdi>) من الأجهزة المفقودة.</li>
+          </ul>
+          <h3>3. الاتجاهات الحديثة في مجال الشبكات</h3>
+          <ul>
+            <li><strong>إنترنت الأشياء (<bdi dir="ltr">Web of Things / IoT</bdi>):</strong> لم يعد الإنترنت مقتصراً على الحاسوب، بل ارتبط بمكونات الحياة اليومية مثل أجهزة المطبخ، الأبواب، وحتى الأحذية، إضافة إلى المكالمات الهاتفية عبر الإنترنت (<bdi dir="ltr">VoIP</bdi>)، والسيارات ذاتية القيادة، وبناء مجسمات افتراضية عبر الواقع الافتراضي ومشاركتها مع فريق العمل.</li>
+            <li><strong>المساقات الهائلة عبر الإنترنت (<bdi dir="ltr">MOOCs</bdi>):</strong> منصات تجمع أعداداً ضخمة من المتعلمين والمدرسين ومساعديهم في ميدان نقاش وتخاطب تعليمي مشترك.</li>
+            <li><strong>خدمات المعلومات والحوسبة السحابية:</strong> ألعاب الفيديو التشاركية، الانتخابات الإلكترونية، التخزين السحابي لمشاركة الملفات، ومزودو خدمات التطبيقات (<bdi dir="ltr">ASPs</bdi>) الذين يقدمون خدمات الحجز والمرتبات والمحاسبة على غرار خدمات الكهرباء والماء.</li>
+          </ul>
+        `,
+        example: {
+          given: `شركة تجارية لديها 120 موظفاً في مبنى واحد وتسمح للموظفين باستخدام هواتفهم وحواسيبهم الشخصية (<bdi dir="ltr">BYOD</bdi>) للوصول إلى نظام الموارد البشرية الداخلي، كما تمنح 15 مورداً خارجياً صلاحية الاطلاع على أوامر الشراء عبر متصفح الويب، وتستخدم نظام رواتب سحابياً باشتراك شهري.`,
+          steps: [
+            `1) الشبكة داخل المبنى الواحد التي تربط أجهزة الموظفين الـ 120 تُصنّف كشبكة محلية (<bdi dir="ltr">LAN</bdi>).`,
+            `2) بوابة الموارد البشرية المخصصة للموظفين فقط تُعد شبكة <strong>إنترانت (<bdi dir="ltr">Intranet</bdi>)</strong>.`,
+            `3) البوابة التي تفتح جزءاً من الشبكة للموردين الـ 15 تُعد شبكة <strong>إكسترانت (<bdi dir="ltr">Extranet</bdi>)</strong>.`,
+            `4) نظام الرواتب المؤجّر باشتراك شهري يمثل نموذج <strong>مزود خدمات التطبيقات (<bdi dir="ltr">ASP</bdi>)</strong>، ويجب تفعيل سياسة مسح البيانات ومنع دخول الأجهزة المفقودة لحماية <bdi dir="ltr">BYOD</bdi>.`
+          ],
+          answer: `التصنيف الدقيق: <bdi dir="ltr">LAN</bdi> للبنية الداخلية + <bdi dir="ltr">Intranet</bdi> للموظفين + <bdi dir="ltr">Extranet</bdi> للموردين + <bdi dir="ltr">ASP</bdi> لنظام الرواتب مع ضوابط أمان <bdi dir="ltr">BYOD</bdi>.`
+        },
+        quiz: [
+          {
+            id: `c1q1`,
+            q: `ما الفرق الأساسي بين الإنترانت (Intranet) والإكسترانت (Extranet)؟`,
+            options: [
+              `الإنترانت مخصصة لموظفي المنظمة داخلياً، بينما الإكسترانت تمنح وصولاً مضبوطاً لشركاء خارجيين وموردين`,
+              `الإنترانت شبكة لاسلكية فقط، بينما الإكسترانت سلكية`,
+              `الإكسترانت لا تحتاج إلى إنترنت بينما الإنترانت عامة للجميع`,
+              `لا يوجد فرق؛ المصطلحان متطابقان تماماً`
+            ],
+            correct: 0,
+            exp: `الإنترانت شبكة خاصة داخل المنظمة، وعندما يُسمح لأطراف خارجية مصرح لها (مثل الموردين) بالدخول إلى جزء منها تصبح إكسترانت.`
+          },
+          {
+            id: `c1q2`,
+            q: `أي من الخيارات التالية يُعد مثالاً على إنترنت الأشياء (Web of Things) وفقاً لمحتوى المقرر؟`,
+            options: [
+              `ربط أجهزة المطبخ والأبواب والسيارات ذاتية القيادة بشبكة الإنترنت`,
+              `استخدام جدول بيانات Excel محلي على حاسوب غير متصل`,
+              `طباعة ملف عبر وصلة USB مباشرة`,
+              `تشغيل نظام التشغيل بدون بطاقة شبكة`
+            ],
+            correct: 0,
+            exp: `يتسع إنترنت الأشياء ليشمل مكونات الحياة مثل المطبخ والأبواب والأحذية والسيارات ذاتية القيادة.`
+          },
+          {
+            id: `c1q3`,
+            q: `في سياسة استخدام الأجهزة الشخصية في العمل (BYOD)، ما الإجراء الأمني المطلوب عند فقدان جهاز موظف؟`,
+            options: [
+              `منع الجهاز المفقود من دخول الشبكة والتخلص من بيانات الشركة أو نقلها عن بُعد`,
+              `إيقاف خدمة الإنترنت عن جميع الموظفين لمدة أسبوع`,
+              `استبدال جميع خوادم الشركة`,
+              `السماح بالدخول بدون كلمة مرور`
+            ],
+            correct: 0,
+            exp: `تهدف تطبيقات الأمان في BYOD إلى منع الأجهزة المفقودة من الدخول والتحكم في البيانات بمسحها أو نقلها.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        unit: `intro`,
+        title: `مقدمة عن الشبكات والاتصالات لبيانات الأعمال (الجزء الثاني)`,
+        shortDesc: `مكونات الشبكة المادية والبرمجية، مبدأ الطبقات المتعددة، مقارنة نموذج OSI (7 طبقات) ونموذج Internet (5 طبقات)، وتغليف PDU، وهيئات المعايير.`,
+        summaryHtml: `
+          <h3>1. المكونات الأساسية وتقسيم الشبكة إلى طبقات</h3>
+          <p>تتكون شبكة الحاسب من <strong>مكونات مادية</strong> (أجهزة العملاء، الخوادم، الدوائر والأسلاك، المحولات والموجهات) و<strong>مكونات برمجية</strong> (برامج الشبكة، أنظمة التشغيل، وبروتوكولات الاتصال). ولأن تنفيذ الشبكة كطبقة واحدة (<bdi dir="ltr">Single Layer</bdi>) معقّد جداً، تُقسّم الشبكة إلى <strong>طبقات متعددة (<bdi dir="ltr">Multi-layer Implementation</bdi>)</strong> لتفتيتها إلى مكونات أصغر يسهل تنفيذها وصيانتها وتحديثها.</p>
+          <h3>2. مقارنة بين نماذج الشبكات المعتمدة</h3>
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>نموذج <bdi dir="ltr">OSI</bdi></th>
+                <th>نموذج <bdi dir="ltr">Internet (TCP/IP)</bdi></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>الجهة المنشئة</td>
+                <td>منظمة المعايير الدولية (<bdi dir="ltr">ISO</bdi>)</td>
+                <td>وكالة أبحاث الدفاع المتقدمة (<bdi dir="ltr">DARPA</bdi>)</td>
+              </tr>
+              <tr>
+                <td>تاريخ الإنشاء والغرض</td>
+                <td>عام 1984 كإطار عمل نظري لمعايير شبكات الحاسب</td>
+                <td>بداية السبعينيات لحل مشكلة تنوع عتاد الشبكات المختلفة</td>
+              </tr>
+              <tr>
+                <td>عدد الطبقات</td>
+                <td><strong>7 طبقات</strong> (تفصل الجلسة والعرض عن التطبيقات)</td>
+                <td><strong>5 طبقات</strong> (التطبيقات، النقل، الشبكة، ربط البيانات، الفيزيائية)</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>3. نقل الرسائل باستخدام الطبقات والتغليف (<bdi dir="ltr">PDU</bdi>)</h3>
+          <p>تضيف كل طبقة وحدة بيانات البروتوكول الخاصة بها (<bdi dir="ltr">PDU</bdi>) إلى الرسالة القادمة من الطبقة الأعلى:</p>
+          <ul>
+            <li><strong>طبقة التطبيقات:</strong> تنشئ الرسالة وتضيف ترويسة البروتوكول مثل <bdi dir="ltr">HTTP</bdi>.</li>
+            <li><strong>طبقة النقل:</strong> تضع حزمة <bdi dir="ltr">HTTP</bdi> داخل مقطع <bdi dir="ltr">TCP Segment</bdi>.</li>
+            <li><strong>طبقة الشبكة:</strong> تضع مقطع <bdi dir="ltr">TCP</bdi> داخل حزمة <bdi dir="ltr">IP Packet</bdi>.</li>
+            <li><strong>طبقة ربط البيانات:</strong> عند الاتصال عبر شبكة <bdi dir="ltr">LAN</bdi> تستخدم بروتوكول <bdi dir="ltr">Ethernet</bdi> الذي يضيف علامات البدء والإيقاف ومعلومات التحقق من الأخطاء، ويضع حزمة <bdi dir="ltr">IP</bdi> داخل <strong>إطار إيثرنت (<bdi dir="ltr">Ethernet Frame</bdi>)</strong>.</li>
+            <li><strong>الطبقة الفيزيائية:</strong> تحول الإطار إلى إشارات (بتات) تُرسل عبر الوسط المادي.</li>
+          </ul>
+          <h3>4. معايير الشبكة وهيئات التقييس</h3>
+          <p>تضمن المعايير توافق الأجهزة من مصنّعين مختلفين (<bdi dir="ltr">Interoperability</bdi>). تمر عملية وضع المعايير بالتحديد ثم التعريف الرسمي ثم المراجعة، ومن أبرز هيئاتها: <bdi dir="ltr">ISO</bdi>، <bdi dir="ltr">IEEE</bdi>، <bdi dir="ltr">IETF</bdi>، و<bdi dir="ltr">ITU-T</bdi>.</p>
+        `,
+        diagramSvg: `
+          <svg viewBox="0 0 660 215" role="img" aria-label="مخطط تغليف البيانات عبر طبقات نموذج الإنترنت الخمس">
+            <rect x="8" y="8" width="644" height="199" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="330" y="30" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">تسلسل تغليف الرسالة (PDU Encapsulation) في نموذج Internet الخماسي</text>
+            <rect x="24" y="48" width="110" height="44" rx="4" fill="var(--secondary)" />
+            <text x="79" y="68" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">5. التطبيقات</text>
+            <text x="79" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary-container)">HTTP + Data</text>
+            <rect x="150" y="48" width="115" height="44" rx="4" fill="var(--secondary)" />
+            <text x="207" y="68" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">4. النقل</text>
+            <text x="207" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary-container)">TCP Segment</text>
+            <rect x="281" y="48" width="115" height="44" rx="4" fill="var(--secondary)" />
+            <text x="338" y="68" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">3. الشبكة</text>
+            <text x="338" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary-container)">IP Packet</text>
+            <rect x="412" y="48" width="122" height="44" rx="4" fill="var(--primary-container)" stroke="var(--outline)"/>
+            <text x="473" y="68" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">2. ربط البيانات</text>
+            <text x="473" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">Ethernet Frame</text>
+            <rect x="550" y="48" width="88" height="44" rx="4" fill="var(--primary)" />
+            <text x="594" y="68" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">1. الفيزيائية</text>
+            <text x="594" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary-container)">Bits 0101</text>
+
+            <!-- Nested Frame Diagram -->
+            <rect x="28" y="114" width="604" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+            <rect x="38" y="124" width="76" height="52" rx="3" fill="var(--primary-container)"/>
+            <text x="76" y="154" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">رأس Ethernet</text>
+            <rect x="120" y="124" width="82" height="52" rx="3" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+            <text x="161" y="154" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">رأس IP</text>
+            <rect x="208" y="124" width="82" height="52" rx="3" fill="var(--tertiary-container)" stroke="var(--tertiary)"/>
+            <text x="249" y="154" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">رأس TCP</text>
+            <rect x="296" y="124" width="242" height="52" rx="3" fill="var(--positive-soft)" stroke="var(--positive)"/>
+            <text x="417" y="154" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="var(--positive)">رأس HTTP + رسالة التطبيق</text>
+            <rect x="544" y="124" width="78" height="52" rx="3" fill="var(--primary-container)"/>
+            <text x="583" y="154" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">التحقق/الإيقاف</text>
+          </svg>
+        `,
+        example: {
+          given: `رسالة طلب ويب بحجم <bdi dir="ltr">500 bytes</bdi> تمر عبر طبقات نموذج الإنترنت الخماسي في شبكة <bdi dir="ltr">LAN</bdi>، وتضيف طبقة <bdi dir="ltr">HTTP</bdi> ترويسة <bdi dir="ltr">40 bytes</bdi>، وطبقة <bdi dir="ltr">TCP</bdi> ترويسة <bdi dir="ltr">20 bytes</bdi>، وطبقة <bdi dir="ltr">IP</bdi> ترويسة <bdi dir="ltr">20 bytes</bdi>، وطبقة <bdi dir="ltr">Ethernet</bdi> ترويسة وذيل التحقق من الأخطاء بمجموع <bdi dir="ltr">18 bytes</bdi>. احسبي الحجم الكلي لإطار <bdi dir="ltr">Ethernet</bdi> النهائي.`,
+          steps: [
+            `1) حجم وحدة التطبيقات (<bdi dir="ltr">HTTP PDU</bdi>) = <bdi dir="ltr">500 + 40 = 540 bytes</bdi>.`,
+            `2) حجم مقطع النقل (<bdi dir="ltr">TCP Segment</bdi>) = <bdi dir="ltr">540 + 20 = 560 bytes</bdi>.`,
+            `3) حجم حزمة الشبكة (<bdi dir="ltr">IP Packet</bdi>) = <bdi dir="ltr">560 + 20 = 580 bytes</bdi>.`,
+            `4) حجم إطار ربط البيانات (<bdi dir="ltr">Ethernet Frame</bdi>) = <bdi dir="ltr">580 + 18 = 598 bytes</bdi>.`
+          ],
+          answer: `الحجم الكلي للإطار المرسل عبر الطبقة الفيزيائية = <bdi dir="ltr">598 bytes</bdi>، وهو يحتوي بالترتيب على إطار <bdi dir="ltr">Ethernet</bdi> بداخله حزمة <bdi dir="ltr">IP</bdi> بداخلها مقطع <bdi dir="ltr">TCP</bdi> بداخله حزمة <bdi dir="ltr">HTTP</bdi> والرسالة.`
+        },
+        quiz: [
+          {
+            id: `c2q1`,
+            q: `من أنشأ نموذج Internet (ذو الـ 5 طبقات) ومتى ولأي سبب؟`,
+            options: [
+              `وكالة DARPA في بداية السبعينيات لحل مشكلة تنوع عتاد الشبكات المختلفة`,
+              `منظمة ISO عام 1984 لتسويق أنظمة التشغيل`,
+              `معهد IEEE عام 1995 لتوحيد الكابلات الضوئية`,
+              `شركة مايكروسوفت عام 1990 لنظام ويندوز`
+            ],
+            correct: 0,
+            exp: `أنشأت DARPA نموذج الإنترنت ذو الـ 5 طبقات في بداية السبعينيات لحل مشكلة تنوع عتاد الشبكات المختلفة.`
+          },
+          {
+            id: `c2q2`,
+            q: `ما الترتيب الصحيح لتغليف البيانات من الخارج إلى الداخل داخل إطار Ethernet؟`,
+            options: [
+              `إطار Ethernet يحتوي حزمة IP، التي تحتوي مقطع TCP، الذي يحتوي حزمة HTTP، التي تحتوي الرسالة`,
+              `حزمة HTTP تحتوي إطار Ethernet ثم IP ثم TCP`,
+              `مقطع TCP يحتوي حزمة IP ثم إطار Ethernet`,
+              `الطبقة الفيزيائية تسبق طبقة التطبيقات في التغليف عند المرسل`
+            ],
+            correct: 0,
+            exp: `تضيف كل طبقة ترويستها نزولاً، لذا يغلف إطار Ethernet حزمة IP المغلفة لمقطع TCP المغلف لحزمة HTTP.`
+          },
+          {
+            id: `c2q3`,
+            q: `لماذا نستخدم التنفيذ متعدد الطبقات (Multi-layer Implementation) بدلاً من الطبقة الواحدة؟`,
+            options: [
+              `لتقسيم النظام إلى مكونات أصغر يسهل تنفيذها وصيانتها وتطوير كل طبقة باستقلال`,
+              `لزيادة استهلاك الذاكرة فقط`,
+              `لإلغاء الحاجة إلى البروتوكولات`,
+              `لإبطاء سرعة انتقال الرسائل عمداً`
+            ],
+            correct: 0,
+            exp: `التقسيم إلى طبقات يجزئ التعقيد إلى مكونات أصغر (Breaking down into smaller components) يسهل تنفيذها.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        unit: `app`,
+        title: `طبقة التطبيقات (الجزء الأول)`,
+        shortDesc: `معماريات التطبيقات (العميل/الخادم مقابل الند للند)، تطور أنظمة الحوسبة من المركزية إلى الطبقات المتعددة، وخدمات الويب وHTTP.`,
+        summaryHtml: `
+          <h3>1. دور طبقة التطبيقات ومعمارياتها</h3>
+          <p>تُعد طبقة التطبيقات الواجهة المباشرة التي يتعامل معها المستخدم النهائي وبرامج الأعمال. تُصمم تطبيقات الشبكة وفق معماريتين رئيسيتين:</p>
+          <ul>
+            <li><strong>معمارية العميل والخادم (<bdi dir="ltr">Client-Server</bdi>):</strong> يطلب العميل (<bdi dir="ltr">Client</bdi>) الخدمة بينما يستضيف الخادم (<bdi dir="ltr">Server</bdi>) البيانات والمنطق ويعالج الطلبات ويعيد الاستجابة.</li>
+            <li><strong>معمارية الند للند (<bdi dir="ltr">Peer-to-Peer / P2P</bdi>):</strong> تتواصل الأجهزة مباشرة كأنداد متكافئين دون الاعتماد على خادم مركزي دائم (مثل مشاركة الملفات المباشرة وبعض تطبيقات الاتصال).</li>
+          </ul>
+          <h3>2. تطور معمارية العميل والخادم والطبقات البرمجية</h3>
+          <p>تقسم تطبيقات الأعمال عادةً إلى أربع وظائف: تخزين البيانات (<bdi dir="ltr">Data Storage</bdi>)، منطق الوصول للبيانات (<bdi dir="ltr">Data Access Logic</bdi>)، منطق التطبيق (<bdi dir="ltr">Application Logic</bdi>)، ومنطق العرض (<bdi dir="ltr">Presentation Logic</bdi>).</p>
+          <ul>
+            <li><strong>العميل النحيف (<bdi dir="ltr">Thin Client</bdi>):</strong> يتولى العرض فقط عبر المتصفح، بينما يعمل المنطق والبيانات على الخادم (سهل التحديث والترقية).</li>
+            <li><strong>العميل السميك (<bdi dir="ltr">Thick Client</bdi>):</strong> يتحمل جزءاً كبيراً من منطق التطبيق والبيانات محلياً (أسرع واجهة لكن أصعب في الصيانة على آلاف الأجهزة).</li>
+            <li><strong>المعمارية ثلاثية الطبقات (<bdi dir="ltr">Three-Tier</bdi>):</strong> تفصل بين خادم الويب، خادم التطبيقات، وخادم قواعد البيانات لزيادة القابلية للتوسع (<bdi dir="ltr">Scalability</bdi>).</li>
+          </ul>
+          <h3>3. تطبيقات الويب وبروتوكول <bdi dir="ltr">HTTP</bdi></h3>
+          <p>يعمل الويب وفق نموذج الطلب والاستجابة (<bdi dir="ltr">Request/Response</bdi>) عبر بروتوكول <bdi dir="ltr">HTTP</bdi> (أو <bdi dir="ltr">HTTPS</bdi> المشفر) باستخدام محدد الموقع <bdi dir="ltr">URL</bdi> وعرض صفحات <bdi dir="ltr">HTML</bdi>.</p>
+        `,
+        example: {
+          given: `نظام مبيعات جامعي يخدم 4000 طالب في وقت التسجيل عبر متصفح الويب دون تثبيت برنامج خاص على أجهزتهم، ويتكون من واجهة متصفح، خادم لمعالجة شروط التسجيل، وخادم قاعدة بيانات مستقل.`,
+          steps: [
+            `1) استخدام المتصفح دون تثبيت برمجيات محلية معقدة يعني أن العميل من نوع <strong>العميل النحيف (<bdi dir="ltr">Thin Client</bdi>)</strong>.`,
+            `2) وجود ثلاث طبقات منفصلة (العميل + خادم التطبيقات + خادم قاعدة البيانات) يُعرف بـ <strong>المعمارية ثلاثية الطبقات (<bdi dir="ltr">Three-Tier Architecture</bdi>)</strong>.`,
+            `3) يتبادل المتصفح والخادم صفحات التسجيل عبر بروتوكول <bdi dir="ltr">HTTP/HTTPS</bdi>.`
+          ],
+          answer: `المعمارية المستخدمة هي عميل/خادم ثلاثية الطبقات بعميل نحيف (<bdi dir="ltr">Thin Client Three-Tier</bdi>)، وهي الأنسب لخدمة آلاف المستخدمين وتسهيل التحديث المركزي.`
+        },
+        quiz: [
+          {
+            id: `c3q1`,
+            q: `ما الميزة الرئيسية لاستخدام العميل النحيف (Thin Client) في تطبيقات الأعمال؟`,
+            options: [
+              `سهولة التحديث والصيانة المركزية لأن منطق التطبيق يعمل على الخادم`,
+              `لا يحتاج إلى أي اتصال شبكي نهائياً`,
+              `يستهلك مساحة قرص صلب كبيرة على جهاز المستخدم`,
+              `يتطلب تثبيت قاعدة البيانات كاملة على هاتف كل عميل`
+            ],
+            correct: 0,
+            exp: `في العميل النحيف يقتصر دور جهاز المستخدم غالباً على العرض (كالمتصفح)، مما يسهل إدارة التحديثات مركزياً على الخوادم.`
+          },
+          {
+            id: `c3q2`,
+            q: `أي معمارية تفصل بين منطق العرض ومنطق التطبيق وقاعدة البيانات على أجهزة/طبقات مستقلة لتحقيق قابلية توسع عالية؟`,
+            options: [
+              `المعمارية ثلاثية الطبقات (Three-Tier Architecture)`,
+              `الحوسبة المركزية أحادية الجهاز (Host-based)`,
+              `شبكة الند للند بدون خوادم`,
+              `الطبقة الفيزيائية المباشرة`
+            ],
+            correct: 0,
+            exp: `المعمارية ثلاثية الطبقات توزع العبء بين طبقة العميل وخادم التطبيقات وخادم قاعدة البيانات.`
+          },
+          {
+            id: `c3q3`,
+            q: `في معمارية الند للند (Peer-to-Peer)، ما الدور الذي يؤديه كل جهاز مشترك في الشبكة؟`,
+            options: [
+              `يعمل كعميل وخادم في الوقت نفسه دون خادم مركزي مخصص`,
+              `يعمل كطرفية خرساء (Dumb Terminal) فقط`,
+              `يدير طبقة ربط البيانات فقط`,
+              `يرسل الطلبات ولا يستقبلها أبداً`
+            ],
+            correct: 0,
+            exp: `في P2P تتكافأ الأجهزة في تبادل الموارد والملفات فتعمل كعميل وخادم معاً.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        unit: `app`,
+        title: `طبقة التطبيقات (الجزء الثاني)`,
+        shortDesc: `بروتوكولات البريد الإلكتروني (SMTP, POP, IMAP)، الحوسبة السحابية (SaaS, PaaS, IaaS)، وتطبيقات الوسائط والميديا عبر الإنترنت.`,
+        summaryHtml: `
+          <h3>1. معمارية البريد الإلكتروني وبروتوكولاته</h3>
+          <p>يعتمد البريد الإلكتروني على نموذج العميل/الخادم عبر خوادم البريد الصادرة والواردة وبروتوكولات متخصصة:</p>
+          <ul>
+            <li><strong>بروتوكول <bdi dir="ltr">SMTP</bdi> (<bdi dir="ltr">Simple Mail Transfer Protocol</bdi>):</strong> يُستخدم <strong>لإرسال</strong> رسائل البريد الإلكتروني من العميل إلى خادم البريد، وبين خوادم البريد نفسها.</li>
+            <li><strong>بروتوكول <bdi dir="ltr">POP</bdi> (<bdi dir="ltr">Post Office Protocol</bdi>):</strong> ينزّل الرسائل من خادم البريد إلى جهاز المستخدم وغالباً ما يحذفها من الخادم بعد التنزيل.</li>
+            <li><strong>بروتوكول <bdi dir="ltr">IMAP</bdi> (<bdi dir="ltr">Internet Message Access Protocol</bdi>):</strong> يُبقي الرسائل والمجلدات متزامنة على الخادم، مما يسمح بالوصول إليها من عدة أجهزة (هاتف، حاسوب، متصفح) في وقت واحد.</li>
+            <li><strong>معيار <bdi dir="ltr">MIME</bdi>:</strong> يمكّن من إرفاق الملفات والصور والمستندات غير النصية مع رسائل البريد الإلكتروني.</li>
+          </ul>
+          <h3>2. الحوسبة السحابية ونماذج الخدمات (<bdi dir="ltr">Cloud Computing</bdi>)</h3>
+          <p>تطور مفهوم مزودي خدمات التطبيقات (<bdi dir="ltr">ASPs</bdi>) إلى ثلاثة نماذج سحابية رئيسية:</p>
+          <ul>
+            <li><strong>البرمجيات كخدمة (<bdi dir="ltr">SaaS</bdi>):</strong> استئجار التطبيق جاهزاً للاستخدام عبر الويب (مثل أنظمة البريد والمحاسبة السحابية).</li>
+            <li><strong>المنصة كخدمة (<bdi dir="ltr">PaaS</bdi>):</strong> توفير بيئة التطوير والتشغيل وقواعد البيانات للمبرمجين دون إدارة العتاد.</li>
+            <li><strong>البنية التحتية كخدمة (<bdi dir="ltr">IaaS</bdi>):</strong> استئجار الخوادم الافتراضية والتخزين والشبكات حسب الطلب.</li>
+          </ul>
+          <h3>3. تقنيات البث والمكالمات عبر الإنترنت</h3>
+          <p>تشمل تطبيقات الوسائط المتعددة الاتصال الصوتي عبر الإنترنت (<bdi dir="ltr">VoIP</bdi>) ومؤتمرات الفيديو، وتعتمد على الضغط والتخزين المؤقت (<bdi dir="ltr">Buffering</bdi>) لمواجهة تذبذب زمن الوصول.</p>
+        `,
+        example: {
+          given: `موظفة تفتح بريدها الإلكتروني للعمل من هاتفها في الصباح ثم من حاسوبها المحمول في المكتب، وتريد أن تظهر نفس الرسائل المقروءة والمجلدات متطابقة على الجهازين، كما ترسل ملف PDF مرفقاً لمديرها.`,
+          steps: [
+            `1) لمزامنة الرسائل والمجلدات على الخادم بين الهاتف والحاسوب يجب اختيار بروتوكول <bdi dir="ltr">IMAP</bdi> بدلاً من <bdi dir="ltr">POP</bdi>.`,
+            `2) لإرسال الرسالة الصادرة إلى خادم بريد المدير يعمل بروتوكول <bdi dir="ltr">SMTP</bdi>.`,
+            `3) لترميز وإرفاق ملف <bdi dir="ltr">PDF</bdi> داخل رسالة البريد الإلكتروني يُستخدم امتداد <bdi dir="ltr">MIME</bdi>.`
+          ],
+          answer: `مجموعة البروتوكولات المناسبة هي: <bdi dir="ltr">IMAP</bdi> لاستقبال ومزامنة البريد، و<bdi dir="ltr">SMTP</bdi> للإرسال، و<bdi dir="ltr">MIME</bdi> لدعم المرفقات.`
+        },
+        quiz: [
+          {
+            id: `c4q1`,
+            q: `أي بروتوكول يُستخدم لإرسال رسائل البريد الإلكتروني بين الخوادم ومن العميل إلى الخادم المرسل؟`,
+            options: [
+              `SMTP`,
+              `POP3`,
+              `IMAP`,
+              `DHCP`
+            ],
+            correct: 0,
+            exp: `بروتوكول SMTP هو المسؤول عن إرسال البريد الإلكتروني ونقله بين خوادم البريد، بينما POP وIMAP للاستقبال.`
+          },
+          {
+            id: `c4q2`,
+            q: `ما ميزة IMAP مقارنة ببروتوكول POP التقليدي؟`,
+            options: [
+              `يبقي الرسائل على الخادم ويزامن حالتها ومجلداتها عبر عدة أجهزة`,
+              `يحذف الرسائل فوراً من الخادم دون إمكانية المزامنة`,
+              `يعمل في الطبقة الفيزيائية فقط`,
+              `لا يسمح بوجود مرفقات`
+            ],
+            correct: 0,
+            exp: `يُبقي IMAP نسخة متزامنة من البريد والمجلدات على الخادم لتسهيل الوصول من أكثر من جهاز.`
+          },
+          {
+            id: `c4q3`,
+            q: `استئجار شركة لنظام محاسبة ومرتبات جاهز عبر المتصفح على غرار الخدمات العامة يُصنّف ضمن:`,
+            options: [
+              `البرمجيات كخدمة (SaaS) / مزودي خدمات التطبيقات (ASP)`,
+              `البنية التحتية كخدمة (IaaS) فقط`,
+              `طبقة ربط البيانات`,
+              `معيار 802.3`
+            ],
+            correct: 0,
+            exp: `توفير تطبيقات أعمال جاهزة (كالمحاسبة والمرتبات) عبر الشبكة باشتراك يمثل نموذج SaaS وامتداداً لمفهوم ASPs.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        unit: `phys`,
+        title: `الطبقة الفيزيائية (الجزء الأول)`,
+        shortDesc: `وسائط النقل السلكية واللاسلكية، أنظمة الترميز (ASCII 7/8-bit, ISO 8859, Unicode UTF-8/16)، والإرسال التناظري مقابل الرقمي.`,
+        summaryHtml: `
+          <h3>1. وظيفة الطبقة الفيزيائية وتكوين الدوائر</h3>
+          <p>تتولى الطبقة الفيزيائية تحويل البيانات إلى إشارات كهربائية أو ضوئية أو موجات راديوية ونقلها عبر الدوائر. يمكن أن تكون الدائرة <strong>نقطة لنقطة (<bdi dir="ltr">Point-to-Point</bdi>)</strong> أو <strong>متعددة النقاط (<bdi dir="ltr">Multipoint</bdi>)</strong>، كما يكون اتجاه الإرسال أحادي الاتجاه (<bdi dir="ltr">Simplex</bdi>) أو نصف مزدوج (<bdi dir="ltr">Half-Duplex</bdi>) أو مزدوجاً بالكامل (<bdi dir="ltr">Full-Duplex</bdi>).</p>
+          <h3>2. أنظمة ترميز البيانات (تمثيل الحروف ثنائياً)</h3>
+          <p>وفقاً للمقرر، هناك ثلاثة أنظمة ترميز رئيسية شائعة الاستخدام:</p>
+          <ul>
+            <li><strong>نظام <bdi dir="ltr">ASCII</bdi> (أو <bdi dir="ltr">USASCII</bdi>):</strong> الكود القياسي الأكثر شيوعاً لاتصالات البيانات في الحواسيب الصغيرة. وله نوعان:
+              <ul>
+                <li>رمز <strong>7 بت</strong> يحتوي على <bdi dir="ltr">2^7 = 128</bdi> مجموعة أحرف صالحة.</li>
+                <li>رمز <strong>8 بت</strong> يحتوي على <bdi dir="ltr">2^8 = 256</bdi> مجموعة أحرف (لأن كل بت يحمل قيمتين: 0 أو 1).</li>
+              </ul>
+            </li>
+            <li><strong>نظام <bdi dir="ltr">ISO 8859</bdi>:</strong> رمز 8 بت موحّد من منظمة <bdi dir="ltr">ISO</bdi> يتضمن رموز <bdi dir="ltr">ASCII</bdi> مضافاً إليها أحرف غير إنجليزية للعديد من اللغات الأوروبية، وتستخدمه صفحات <bdi dir="ltr">HTML</bdi> غالباً.</li>
+            <li><strong>نظام <bdi dir="ltr">Unicode</bdi>:</strong> يدعم لغات العالم، ومن أشهر إصداراته:
+              <ul>
+                <li><bdi dir="ltr">UTF-8</bdi>: إصدار 8 بت (للأحرف اللاتينية الأساسية) مشابه جداً لـ <bdi dir="ltr">ASCII</bdi>.</li>
+                <li><bdi dir="ltr">UTF-16</bdi>: يستخدمه نظام <bdi dir="ltr">Windows</bdi>، ويستخدم <strong>16 بت لكل حرف (أي 2 بايت)</strong>، مما يتيح تمثيل عدد أكبر بكثير من الأحرف مثل السيريلية والصينية والعربية.</li>
+              </ul>
+            </li>
+          </ul>
+          <h3>3. وسائط النقل الموجهة واللاسلكية</h3>
+          <p>تشمل الوسائط السلكية الموجهة: الزوج المجدول (<bdi dir="ltr">UTP/STP</bdi>)، الكابل المحوري (<bdi dir="ltr">Coaxial</bdi>)، والألياف الضوئية (<bdi dir="ltr">Fiber Optic</bdi>) الأعلى سرعة ومناعةً ضد التداخل. وتشمل اللاسلكية: الراديو، الميكروويف، والأقمار الصناعية.</p>
+        `,
+        example: {
+          given: `رسالة نصية مكونة من <bdi dir="ltr">100</bdi> حرف عربي وأوروبي. احسبي عدد البتات اللازمة لتمثيل هذه الرسالة في كل من: (أ) نظام <bdi dir="ltr">ASCII</bdi> ذي الـ 7 بت (نظرياً لـ 100 حرف إنجليزي)، (ب) نظام <bdi dir="ltr">ISO 8859</bdi> ذي الـ 8 بت، (ج) نظام <bdi dir="ltr">UTF-16</bdi> في <bdi dir="ltr">Windows</bdi>.`,
+          steps: [
+            `1) في نظام <bdi dir="ltr">ASCII</bdi> ذي الـ 7 بت: <bdi dir="ltr">100 × 7 = 700 bits</bdi> (مع ملاحظة أنه لا يمثل سوى <bdi dir="ltr">2^7 = 128</bdi> حرفاً ولا يدعم العربية).`,
+            `2) في نظام <bdi dir="ltr">ISO 8859</bdi> ذي الـ 8 بت: <bdi dir="ltr">100 × 8 = 800 bits</bdi> (أو <bdi dir="ltr">100 bytes</bdi>، يدعم 256 حرفاً إنجليزياً وأوروبياً).`,
+            `3) في نظام <bdi dir="ltr">UTF-16</bdi>: يستخدم <bdi dir="ltr">16 بت</bdi> (2 بايت) لكل حرف، لذا <bdi dir="ltr">100 × 16 = 1600 bits</bdi> (أي <bdi dir="ltr">200 bytes</bdi>)، وهو ما يدعم الأحرف غير اللاتينية.`
+          ],
+          answer: `الحجم المطلوب: <bdi dir="ltr">700 bits</bdi> (ASCII-7)، و<bdi dir="ltr">800 bits</bdi> (ISO 8859)، و<bdi dir="ltr">1600 bits</bdi> أي <bdi dir="ltr">200 bytes</bdi> في <bdi dir="ltr">UTF-16</bdi>.`
+        },
+        quiz: [
+          {
+            id: `c5q1`,
+            q: `كم عدد التركيبات (الأحرف) التي يمثلها رمز ASCII ذو الـ 7 بت ورمز ASCII ذو الـ 8 بت؟`,
+            options: [
+              `128 حرفاً لنظام 7 بت، و256 حرفاً لنظام 8 بت`,
+              `64 حرفاً لنظام 7 بت، و128 حرفاً لنظام 8 بت`,
+              `256 حرفاً لنظام 7 بت، و512 حرفاً لنظام 8 بت`,
+              `16 حرفاً لنظام 7 بت، و32 حرفاً لنظام 8 بت`
+            ],
+            correct: 0,
+            exp: `لأن كل بت له قيمتان (0 أو 1)، فإن 2^7 = 128 حرفاً، و 2^8 = 256 حرفاً.`
+          },
+          {
+            id: `c5q2`,
+            q: `كم بتاً (أو بايتاً) يستخدم نظام UTF-16 في Windows لتمثيل الحرف الواحد؟`,
+            options: [
+              `16 بت لكل حرف (أي 2 بايت)`,
+              `7 بت لكل حرف فقط`,
+              `8 بت فقط دون دعم للأحرف الصينية أو السيريلية`,
+              `32 بايت لكل حرف`
+            ],
+            correct: 0,
+            exp: `يستخدم UTF-16 ستة عشر بتاً (2 بايت) لكل حرف، مما يتيح تمثيل أحرف غير لاتينية كالسيريلية والصينية.`
+          },
+          {
+            id: `c5q3`,
+            q: `ما ميزة نظام ISO 8859 مقارنة بـ ASCII القياسي؟`,
+            options: [
+              `نظام 8 بت يتضمن رموز ASCII بالإضافة إلى أحرف غير إنجليزية للغات الأوروبية وتستخدمه HTML غالباً`,
+              `نظام 4 بت للأرقام فقط`,
+              `مخصص للصوت والفيديو فقط`,
+              `يستخدم 64 بت لكل حرف`
+            ],
+            correct: 0,
+            exp: `تم توحيد ISO 8859 من قبل ISO كرمز 8 بت يشمل ASCII مع أحرف أوروبية غير إنجليزية.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        unit: `phys`,
+        title: `الطبقة الفيزيائية (الجزء الثاني)`,
+        shortDesc: `النقل التناظري والرقمي، التضمين (AM, FM, PM) وتقنيات الترميز الرقمي، عرض النطاق الترددي (Bandwidth)، وتعدد الإرسال (Multiplexing).`,
+        summaryHtml: `
+          <h3>1. النقل الرقمي مقابل النقل التناظري</h3>
+          <p>يمكن نقل البيانات الرقمية (0 و1) إما كإشارات <strong>رقمية</strong> عبر ترميز الخط (<bdi dir="ltr">Line Coding</bdi> مثل <bdi dir="ltr">Manchester</bdi> و<bdi dir="ltr">NRZ</bdi>) أو كإشارات <strong>تناظرية</strong> عبر المودم بتعديل خصائص الموجة الحاملة:</p>
+          <ul>
+            <li><strong>تعديل السعة (<bdi dir="ltr">AM / ASK</bdi>):</strong> تغيير ارتفاع الموجة لتمثيل 0 و1.</li>
+            <li><strong>تعديل التردد (<bdi dir="ltr">FM / FSK</bdi>):</strong> تغيير عدد الدورات في الثانية.</li>
+            <li><strong>تعديل الطور (<bdi dir="ltr">PM / PSK</bdi>):</strong> تغيير زاوية بدء الموجة، ويدمج مع السعة في <bdi dir="ltr">QAM</bdi> لإرسال عدة بتات في الرمز الواحد (<bdi dir="ltr">Baud vs bps</bdi>).</li>
+          </ul>
+          <h3>2. عرض النطاق الترددي (<bdi dir="ltr">Bandwidth</bdi>) والرقمنة</h3>
+          <p>عرض النطاق الترددي هو الفرق بين أعلى تردد وأقل تردد تمرره القناة بالهرتز (<bdi dir="ltr">Hz</bdi>)، وكلما اتسع زادت سعة نقل البيانات (<bdi dir="ltr">Data Rate</bdi>). ولتحويل الصوت التناظري إلى رقمي (مثل تقنية <bdi dir="ltr">PCM</bdi>) نأخذ عينات بتردد ضعف أعلى تردد صوتي على الأقل (نظرية نيكويست: صوت الهاتف 4000 Hz ← 8000 عينة/ثانية × 8 بت = 64 Kbps).</p>
+          <h3>3. تعدد الإرسال (<bdi dir="ltr">Multiplexing</bdi>)</h3>
+          <p>يسمح بتقسيم دائرة واحدة عالية السعة لنقل عدة إشارات متزامنة توفيراً للتكلفة:</p>
+          <ul>
+            <li><strong>تعدد الإرسال بتقسيم التردد (<bdi dir="ltr">FDM</bdi>):</strong> تقسيم الطيف الترددي إلى قنوات منفصلة.</li>
+            <li><strong>تعدد الإرسال بتقسيم الزمن (<bdi dir="ltr">TDM / STDM</bdi>):</strong> تقسيم الزمن إلى شرائح زمنية بين المستخدمين.</li>
+            <li><strong>تعدد الإرسال بتقسيم الطول الموجي (<bdi dir="ltr">WDM</bdi>):</strong> إرسال ألوان/أطوال موجية متعددة للضوء داخل نفس الليف الضوئي.</li>
+          </ul>
+        `,
+        example: {
+          given: `نظام اتصالات يستخدم تقنية تعديل ترسل <bdi dir="ltr">4 bits</bdi> في كل رمز إشارة (<bdi dir="ltr">Symbol</bdi>) بمعدل رموز يساوي <bdi dir="ltr">2400 Baud</bdi> (رمز/ثانية). ما معدل نقل البيانات الكلي بوحدة <bdi dir="ltr">bps</bdi>؟`,
+          steps: [
+            `1) العلاقة بين معدل البيانات (<bdi dir="ltr">Data Rate</bdi>) ومعدل الرموز (<bdi dir="ltr">Baud Rate</bdi>): معدل البيانات = معدل الرموز × عدد البتات لكل رمز.`,
+            `2) بالتعويض: <bdi dir="ltr">2400 symbols/sec × 4 bits/symbol = 9600 bps</bdi>.`
+          ],
+          answer: `معدل نقل البيانات الكلي يساوي <bdi dir="ltr">9600 bps</bdi> (أي <bdi dir="ltr">9.6 Kbps</bdi>).`
+        },
+        quiz: [
+          {
+            id: `c6q1`,
+            q: `أي تقنية تعدد إرسال (Multiplexing) تُستخدم مع الألياف الضوئية بإرسال أطوال موجية مختلفة للضوء في الكابل نفسه؟`,
+            options: [
+              `WDM (تعدد الإرسال بتقسيم الطول الموجي)`,
+              `STDM عبر الأسلاك النحاسية فقط`,
+              `SIM-MUX`,
+              `ASK الأحادي`
+            ],
+            correct: 0,
+            exp: `يستفيد WDM (Wavelength Division Multiplexing) من اختلاف ألوان/أطوال موجات الضوء لنقل قنوات متوازية في الليف الضوئي.`
+          },
+          {
+            id: `c6q2`,
+            q: `إذا كان معدل الرموز (Baud Rate) يساوي 1200 رمز/ثانية وكل رمز يحمل 3 بتات، فما سرعة نقل البيانات (bps)؟`,
+            options: [
+              `3600 bps`,
+              `400 bps`,
+              `1203 bps`,
+              `2400 bps`
+            ],
+            correct: 0,
+            exp: `معدل البيانات = 1200 × 3 = 3600 بت في الثانية (bps).`
+          },
+          {
+            id: `c6q3`,
+            q: `لتحويل إشارة هاتف صوتية ترددها الأقصى 4000 Hz إلى إشارة رقمية عبر PCM (بواقع 8 بت لكل عينة)، كم تبلغ سرعة القناة؟`,
+            options: [
+              `64 Kbps`,
+              `4 Kbps`,
+              `32 Kbps`,
+              `128 Mbps`
+            ],
+            correct: 0,
+            exp: `تردد أخذ العينات يساوي ضعف أعلى تردد (2 × 4000 = 8000 عينة/ثانية)، وبضربها في 8 بت نحصل على 64,000 bps = 64 Kbps.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        unit: `datalink`,
+        title: `طبقة ربط البيانات (الجزء الأول)`,
+        shortDesc: `مهام طبقة ربط البيانات، تحديد حدود الرسالة (Message Delineation)، تشكيل الإطار (Frame)، والتحكم بالوصول للوسائط (MAC).`,
+        summaryHtml: `
+          <h3>1. أهداف ومسؤوليات طبقة ربط البيانات</h3>
+          <p>تتوسط طبقة ربط البيانات بين طبقة الشبكة والطبقة الفيزيائية، وتضطلع بثلاث وظائف جوهرية: التحكم في الوصول إلى الوسائط (<bdi dir="ltr">MAC</bdi>)، كشف الأخطاء وتصحيحها، و<strong>تحديد حدود الرسالة (<bdi dir="ltr">Message Delineation</bdi>)</strong>.</p>
+          <h3>2. تحديد الرسالة وإنشاء الإطار (<bdi dir="ltr">Frame</bdi>)</h3>
+          <p>وفقاً للمصدر، تركز بروتوكولات ربط البيانات على:</p>
+          <ul>
+            <li>الإشارة بوضوح إلى <strong>مكان بدء الرسالة وتوقفها</strong>.</li>
+            <li>تحديد <strong>الأجزاء أو الحقول المختلفة داخل الرسالة</strong>؛ مثلاً يجب الإشارة بوضوح إلى أي جزء من الرسالة هو قسم التحكم في الأخطاء، وإلا فلن يتمكن المتلقي من استخدامه بشكل صحيح لمعرفة ما إذا حدث خطأ.</li>
+            <li>تؤدي طبقة ربط البيانات هذه الوظيفة عبر إضافة معلومات التحكم (<bdi dir="ltr">PDU</bdi>) إلى الحزمة التي تتلقاها من طبقة الشبكة، ويُطلق على وحدة <bdi dir="ltr">PDU</bdi> في هذه الطبقة اسم <strong>الإطار (<bdi dir="ltr">Frame</bdi>)</strong>.</li>
+          </ul>
+          <h3>3. التحكم بالوصول إلى وسائط الإرسال (<bdi dir="ltr">MAC</bdi>)</h3>
+          <p>عند اشتراك عدة أجهزة في دائرة واحدة (<bdi dir="ltr">Multipoint</bdi>) تنقسم طرق التحكم إلى:</p>
+          <ul>
+            <li><strong>التحكم بالوصول المضبوط (<bdi dir="ltr">Controlled Access</bdi>):</strong> مثل الاقتراع (<bdi dir="ltr">Polling</bdi>) أو تمرير الرمز (<bdi dir="ltr">Token Passing</bdi>) لتجنب التصادم تماماً.</li>
+            <li><strong>التحكم القائم على التنازع (<bdi dir="ltr">Contention-based Access</bdi>):</strong> يرسل الجهاز عندما تكون القناة خالية، وإذا حدث اصطدام يعالج الموقف (مثل <bdi dir="ltr">CSMA/CD</bdi> في الإيثرنت السلكي و<bdi dir="ltr">CSMA/CA</bdi> في الشبكات اللاسلكية).</li>
+          </ul>
+        `,
+        example: {
+          given: `تستلم طبقة ربط البيانات حزمة <bdi dir="ltr">IP</bdi> حجمها <bdi dir="ltr">1480 bytes</bdi> من طبقة الشبكة، وتضيف إليها ترويسة بدء وعنونة <bdi dir="ltr">MAC</bdi> بحجم <bdi dir="ltr">14 bytes</bdi> وذيل كشف الأخطاء والإيقاف بحجم <bdi dir="ltr">4 bytes</bdi>.`,
+          steps: [
+            `1) تُسمى وحدة البيانات الناتجة في طبقة ربط البيانات <strong>إطاراً (<bdi dir="ltr">Frame</bdi>)</strong>.`,
+            `2) تحدد الترويسة (14 بايت) بداية الإطار وعناوين الأجهزة وحقول البيانات، بينما يحدد الذيل (4 بايت) حقل التحقق من الأخطاء ونهاية الإطار.`,
+            `3) الحجم الكلي للإطار = <bdi dir="ltr">1480 + 14 + 4 = 1498 bytes</bdi>.`
+          ],
+          answer: `الحجم الكلي للإطار (<bdi dir="ltr">Frame</bdi>) = <bdi dir="ltr">1498 bytes</bdi>، وتضمن حقوله فصل قسم التحكم في الأخطاء بدقة عند المستقبل.`
+        },
+        quiz: [
+          {
+            id: `c7q1`,
+            q: `ماذا يُطلق على وحدة بيانات البروتوكول (PDU) التي تنشئها طبقة ربط البيانات؟`,
+            options: [
+              `الإطار (Frame)`,
+              `المقطع (Segment)`,
+              `الحزمة (Packet)`,
+              `البت (Bit)`
+            ],
+            correct: 0,
+            exp: `تضيف طبقة ربط البيانات PDU إلى الحزمة القادمة من طبقة الشبكة، ويُطلق على PDU في هذه الطبقة اسم الإطار (Frame).`
+          },
+          {
+            id: `c7q2`,
+            q: `لماذا يجب تحديد حدود الحقول داخل الإطار (Message Delineation) بوضوح؟`,
+            options: [
+              `لكي يعرف المتلقي موضع بدء الرسالة وتوقفها وموضع قسم التحكم في الأخطاء للتحقق منه بشكل صحيح`,
+              `لإلغاء عناوين IP من الشبكة`,
+              `لزيادة عدد التصادمات في الدائرة`,
+              `لتغيير التردد الكهربائي في السلك`
+            ],
+            correct: 0,
+            exp: `بدون تحديد واضح لأجزاء الإطار لن يستطيع المتلقي استخدام قسم التحكم في الأخطاء بصورة صحيحة لاكتشاف الأخطاء.`
+          },
+          {
+            id: `c7q3`,
+            q: `أي نوع من التحكم بالوصول يعتمد على الاستماع للقناة والإرسال عند خلوها مع معالجة الاصطدام إذا وقع؟`,
+            options: [
+              `الوصول القائم على التنازع (Contention-based)`,
+              `الاقتراع المركزي (Roll-call Polling)`,
+              `تعدد الإرسال الزمني الثابت`,
+              `الوصول التسلسلي اليدوي`
+            ],
+            correct: 0,
+            exp: `التحكم القائم على التنازع مثل CSMA/CD يسمح للأجهزة بالتنافس على الإرسال عند خلو الوسيط.`
+          }
+        ]
+      },
+      {
+        id: 8,
+        unit: `datalink`,
+        title: `طبقة ربط البيانات (الجزء الثاني)`,
+        shortDesc: `مصادر الأخطاء (التوهين والضوضاء والتشويه)، طرق كشف الأخطاء (Parity, Checksum, CRC)، وتصحيح الأخطاء عبر إعادة الإرسال ARQ.`,
+        summaryHtml: `
+          <h3>1. مصادر الأخطاء في خطوط الاتصال</h3>
+          <p>تتأثر الإشارات أثناء النقل بعوامل طبيعية تسبب انقلاب البتات (من 0 إلى 1 أو العكس) أو ضياعها:</p>
+          <ul>
+            <li><strong>الضوضاء (<bdi dir="ltr">Noise</bdi>):</strong> الضوضاء البيضاء والحرارية، أو الضوضاء الاندفاعية (<bdi dir="ltr">Impulse Noise</bdi>) التي تصيب عدة بتات متجاورة (<bdi dir="ltr">Burst Error</bdi>)، والتداخل الكهرومغناطيسي (<bdi dir="ltr">Crosstalk</bdi>).</li>
+            <li><strong>التوهين (<bdi dir="ltr">Attenuation</bdi>):</strong> ضعف قوة الإشارة مع زيادة المسافة (ويُعالج بالمكررات <bdi dir="ltr">Repeaters</bdi> أو المضخمات).</li>
+          </ul>
+          <h3>2. آليات اكتشاف الأخطاء (<bdi dir="ltr">Error Detection</bdi>)</h3>
+          <ul>
+            <li><strong>بت التكافؤ (<bdi dir="ltr">Parity Check</bdi>):</strong> إضافة بت واحد (0 أو 1) ليكون مجموع الواحدات زوجياً (<bdi dir="ltr">Even</bdi>) أو فردياً (<bdi dir="ltr">Odd</bdi>). يكتشف الأخطاء الفردية فقط (~50% فاعلية عند تعدد الأخطاء).</li>
+            <li><strong>المجموع الاختباري (<bdi dir="ltr">Checksum</bdi>):</strong> جمع قيم البايتات وإرسال ناتج الجمع للتحقق منه عند المستقبل.</li>
+            <li><strong>فحص التكرار الدوري (<bdi dir="ltr">CRC - Cyclic Redundancy Check</bdi>):</strong> أدق الطرق الشائعة في ربط البيانات (مثل <bdi dir="ltr">Ethernet</bdi>)؛ يعامل البيانات ككثير حدود ثنائي ويقسمه على قيمة مولّدة ثابتة (<bdi dir="ltr">Generator</bdi>) لإنتاج باقي قسمة يكشف الأخطاء المتتابعة (<bdi dir="ltr">Burst Errors</bdi>) بدقة تفوق 99.9%.</li>
+          </ul>
+          <h3>3. تصحيح الأخطاء عبر إعادة الإرسال (<bdi dir="ltr">ARQ</bdi>)</h3>
+          <ul>
+            <li><strong>التوقف والانتظار (<bdi dir="ltr">Stop-and-Wait ARQ</bdi>):</strong> يرسل المرسل إطاراً وينتظر <bdi dir="ltr">ACK</bdi> (إقرار بالصحة) أو <bdi dir="ltr">NAK</bdi> (طلب إعادة إرسال).</li>
+            <li><strong><bdi dir="ltr">ARQ</bdi> المستمر (<bdi dir="ltr">Continuous ARQ / Sliding Window</bdi>):</strong> يرسل المرسل عدة إطارات متتالية دون انتظار كل <bdi dir="ltr">ACK</bdi>، مما يرفع كفاءة القناة بشكل كبير.</li>
+          </ul>
+        `,
+        example: {
+          given: `نظام يستخدم <strong>التكافؤ الزوجي (<bdi dir="ltr">Even Parity</bdi>)</strong> لإرسال الحرف الثنائي <bdi dir="ltr">1011001</bdi> (7 بتات). (أ) ما قيمة بت التكافؤ المضاف؟ (ب) إذا وصلت السلسلة للمستقبل كـ <bdi dir="ltr">10010011</bdi> (حدث خطأ في البت الثالث من اليسار)، هل يكتشف النظام الخطأ؟`,
+          steps: [
+            `1) نعدّ الآحاد في البيانات الأصلية <bdi dir="ltr">1011001</bdi>: يوجد <strong>4 آحاد</strong> (عدد زوجي بالفعل).`,
+            `2) في التكافؤ الزوجي يجب أن يبقى المجموع الكلي للآحاد زوجياً؛ لذا تكون قيمة بت التكافؤ = <bdi dir="ltr">0</bdi>، ويُرسل البايت: <bdi dir="ltr">10110010</bdi>.`,
+            `3) عند افتراض وصول البايت <bdi dir="ltr">10010011</bdi> نعد الآحاد فيه: نجد <strong>4 آحاد</strong> (زوجي)؛ لاحظي لو تغير بت واحد فقط لصارت الآحاد فردية واكتُشف الخطأ، أما إذا تغير بتّان معاً فيبقى العدد زوجياً ولا يكتشفه التكافؤ البسيط!`
+          ],
+          answer: `بت التكافؤ المضاف هو <bdi dir="ltr">0</bdi>. يكشف التكافؤ تغيّر عدد فردي من البتات (1، 3، 5...)، ولكنه يفشل عند تغيّر عدد زوجي من البتات (2، 4...)؛ لذا يُستخدم <bdi dir="ltr">CRC</bdi> في الإيثرنت.`
+        },
+        quiz: [
+          {
+            id: `c8q1`,
+            q: `ما الطريقة الأكثر دقة والمستخدمة في إطارات Ethernet لاكتشاف الأخطاء المتتابعة (Burst Errors)؟`,
+            options: [
+              `فحص التكرار الدوري (CRC)`,
+              `بت التكافؤ الأحادي (Simple Parity)`,
+              `عكس البتات يدوياً`,
+              `حذف الترويسة`
+            ],
+            correct: 0,
+            exp: `يعتمد CRC على القسمة الثنائية المتعددة الحدود ويكشف الأخطاء المفردة والمركبة بنسبة تتجاوز 99.9%.`
+          },
+          {
+            id: `c8q2`,
+            q: `في نظام التكافؤ الفردي (Odd Parity)، ما قيمة بت التكافؤ المضاف للبيانات 1101001؟`,
+            options: [
+              `1 (ليصبح مجموع الآحاد 5 وهو عدد فردي)`,
+              `0 (ليبقى مجموع الآحاد 4)`,
+              `2`,
+              `لا يُضاف أي بت`
+            ],
+            correct: 0,
+            exp: `البيانات 1101001 تحتوي على 4 آحاد (زوجي)، ولكي يصبح المجموع الكلي فردياً نضيف بت التكافؤ 1 ليصبح المجموع 5.`
+          },
+          {
+            id: `c8q3`,
+            q: `ما الفرق الرئيسي بين Stop-and-Wait ARQ و Continuous ARQ؟`,
+            options: [
+              `في المستمر (Continuous) يرسل المرسل عدة إطارات متتابعة دون انتظار ACK بعد كل إطار مفرد`,
+              `في المستمر لا يوجد كشف أخطاء نهائياً`,
+              `Stop-and-Wait أسرع دائماً على المسافات الطويلة`,
+              `كلاهما لا يستخدم رسائل الإقرار ACK`
+            ],
+            correct: 0,
+            exp: `يتيح Continuous ARQ استغلال وقت الانتظار بإرسال نافذة من الإطارات المتتالية قبل تلقي الإقرارات.`
+          }
+        ]
+      },
+      {
+        id: 9,
+        unit: `datalink`,
+        title: `طبقة ربط البيانات (الجزء الثالث)`,
+        shortDesc: `النقل غير المتزامن (Asynchronous)، النقل المتزامن (Synchronous) وبروتوكولاته (SDLC, HDLC, Ethernet, PPP)، وحساب كفاءة النقل (Transmission Efficiency).`,
+        summaryHtml: `
+          <h3>1. النقل غير المتزامن (<bdi dir="ltr">Asynchronous Transmission</bdi>)</h3>
+          <p>يُرسل كل حرف (بايت) على حدة بشكل مستقل دون ساعة مزامنة مستمرة بين المرسل والمستقبل، حيث يُحاط كل حرف ببت بدء (<bdi dir="ltr">Start Bit</bdi>) وبت تكافؤ وبت إيقاف (<bdi dir="ltr">Stop Bit</bdi>). يمتاز بالبساطة لكنه يضيف عبئاً إضافياً (<bdi dir="ltr">Overhead</bdi>) على كل حرف.</p>
+          <h3>2. النقل المتزامن (<bdi dir="ltr">Synchronous Transmission</bdi>)</h3>
+          <p>يُجمع مئات أو آلاف البايتات معاً في <strong>إطار (<bdi dir="ltr">Frame</bdi>)</strong> واحد كبير تتقدمه علامات مزامنة وبدء وتنتهي بذيل <bdi dir="ltr">CRC</bdi> وعلامة إيقاف، مما يزيل بتات البدء والإيقاف المتكررة لكل حرف ويرفع الكفاءة بشكل كبير. ومن أشهر بروتوكولاته: <bdi dir="ltr">HDLC</bdi> و<bdi dir="ltr">PPP</bdi> و<bdi dir="ltr">Ethernet</bdi>.</p>
+          <h3>3. كفاءة النقل (<bdi dir="ltr">Transmission Efficiency</bdi>)</h3>
+          <p>تُقاس كفاءة النقل بنسبة <strong>بتات المعلومات الفعلية</strong> إلى <strong>إجمالي البتات المرسلة</strong> (البيانات + بتات التحكم والترويسة):</p>
+          <p class="aside-box"><strong>معادلة كفاءة النقل:</strong><br><bdi dir="ltr">Transmission Efficiency = (Information Bits / Total Transmitted Bits) × 100%</bdi></p>
+        `,
+        example: {
+          given: `قارني كفاءة النقل لإرسال <bdi dir="ltr">1000</bdi> حرف (كل حرف <bdi dir="ltr">7 bits</bdi> بيانات) باستخدام: (أ) النقل غير المتزامن حيث يضاف لكل حرف <bdi dir="ltr">1 Start bit</bdi> و<bdi dir="ltr">1 Parity bit</bdi> و<bdi dir="ltr">1 Stop bit</bdi> (أي 10 بتات لكل حرف)، و(ب) النقل المتزامن (<bdi dir="ltr">Ethernet/HDLC</bdi>) حيث تُرسل الـ <bdi dir="ltr">1000</bdi> حرفاً (بواقع 8 بت/حرف هنا = <bdi dir="ltr">8000 bits</bdi> بيانات) في إطار واحد بترويسة وذيل إجماليهما <bdi dir="ltr">200 bits</bdi>.`,
+          steps: [
+            `1) في النقل غير المتزامن: البتات المفيدة لكل حرف = <bdi dir="ltr">7 bits</bdi> من أصل <bdi dir="ltr">10 bits</bdi> مرسلة.<br>الكفاءة = <bdi dir="ltr">(7 / 10) × 100% = 70%</bdi> (أو <bdi dir="ltr">7000 / 10000 = 70%</bdi>).`,
+            `2) في النقل المتزامن: بتات المعلومات = <bdi dir="ltr">8000 bits</bdi>، وإجمالي البتات المرسلة = <bdi dir="ltr">8000 + 200 = 8200 bits</bdi>.<br>الكفاءة = <bdi dir="ltr">(8000 / 8200) × 100% ≈ 97.56%</bdi>.`
+          ],
+          answer: `كفاءة النقل غير المتزامن = <bdi dir="ltr">70%</bdi>، بينما ترتفع في النقل المتزامن إلى <bdi dir="ltr">97.56%</bdi> لأن عبء التحكم يُوزّع على إطار كبير واحد.`
+        },
+        quiz: [
+          {
+            id: `c9q1`,
+            q: `لماذا يحقق النقل المتزامن (Synchronous) كفاءة أعلى بكثير من النقل غير المتزامن؟`,
+            options: [
+              `لأنه يرسل البيانات في إطارات كبيرة بترويسة وذيل واحد بدلاً من إضافة بتات بدء وإيقاف لكل حرف`,
+              `لأنه يحذف بيانات المستخدم أثناء الإرسال`,
+              `لأنه يعمل بدون كابلات`,
+              `لأنه يرسل حرفاً واحداً فقط كل دقيقة`
+            ],
+            correct: 0,
+            exp: `إرسال كتل كبيرة من البيانات في إطار واحد يقلل نسبة بتات التحكم (Overhead) مقارنة بوضع Start/Stop حول كل حرف.`
+          },
+          {
+            id: `c9q2`,
+            q: `إذا أرسلنا 900 بت من البيانات الفعلية مضافاً إليها 100 بت للتحكم والتغليف، فما كفاءة النقل؟`,
+            options: [
+              `90%`,
+              `10%`,
+              `80%`,
+              `95%`
+            ],
+            correct: 0,
+            exp: `الكفاءة = 900 / (900 + 100) × 100% = 900 / 1000 × 100% = 90%.`
+          },
+          {
+            id: `c9q3`,
+            q: `أي من البروتوكولات التالية يُستخدم في النقل المتزامن عبر الوصلات التسلسلية نقطة لنقطة؟`,
+            options: [
+              `PPP (Point-to-Point Protocol) و HDLC`,
+              `SMTP`,
+              `HTTP`,
+              `ASCII-7`
+            ],
+            correct: 0,
+            exp: `يُعد HDLC وPPP من أشهر بروتوكولات ربط البيانات المتزامنة.`
+          }
+        ]
+      },
+      {
+        id: 10,
+        unit: `nettrans`,
+        title: `طبقات الشبكة والنقل (الجزء الأول)`,
+        shortDesc: `وظائف طبقتي الشبكة والنقل، الفرق بين TCP (الموثوق) وUDP (السريع)، أرقام المنافذ (Ports)، ومقارنة IPv4 وIPv6.`,
+        summaryHtml: `
+          <h3>1. دور طبقة النقل (<bdi dir="ltr">Transport Layer</bdi>)</h3>
+          <p>تربط طبقة النقل تطبيقات الطرفين معاً عبر تجزئة الرسائل الطويلة إلى مقاطع (<bdi dir="ltr">Segments</bdi>) وتوجيهها إلى التطبيق الصحيح باستخدام <strong>أرقام المنافذ (<bdi dir="ltr">Port Numbers</bdi>)</strong> مثل المنفذ <bdi dir="ltr">80</bdi> لـ <bdi dir="ltr">HTTP</bdi> و<bdi dir="ltr">443</bdi> لـ <bdi dir="ltr">HTTPS</bdi> و<bdi dir="ltr">25</bdi> لـ <bdi dir="ltr">SMTP</bdi>.</p>
+          <ul>
+            <li><strong>بروتوكول <bdi dir="ltr">TCP</bdi>:</strong> موجه بالاتصال (<bdi dir="ltr">Connection-oriented</bdi>) وموثوق؛ يضمن وصول جميع المقاطع بالترتيب ويعيد إرسال المفقود، لذا يناسب تصفح الويب والبريد ونقل الملفات.</li>
+            <li><strong>بروتوكول <bdi dir="ltr">UDP</bdi>:</strong> غير موجه بالاتصال (<bdi dir="ltr">Connectionless</bdi>) وخفيف الرأس (8 بايت فقط)؛ لا يضمن إعادة الإرسال، لذا يناسب البث المباشر و<bdi dir="ltr">VoIP</bdi> واستعلامات <bdi dir="ltr">DNS</bdi>.</li>
+          </ul>
+          <h3>2. دور طبقة الشبكة (<bdi dir="ltr">Network Layer</bdi>) وبروتوكول <bdi dir="ltr">IP</bdi></h3>
+          <p>تتولى العنونة المنطقية وتوجيه الحزم (<bdi dir="ltr">Routing</bdi>) عبر الشبكات المتعددة من المصدر إلى الوجهة النهائية.</p>
+          <ul>
+            <li><strong>الإصدار الرابع <bdi dir="ltr">IPv4</bdi>:</strong> عنوان طوله <strong>32 بت</strong> (4 بايت) يُكتب في 4 خانات عشرية مثل <bdi dir="ltr">192.168.10.5</bdi>، ويوفر نحو 4.3 مليار عنوان.</li>
+            <li><strong>الإصدار السادس <bdi dir="ltr">IPv6</bdi>:</strong> عنوان طوله <strong>128 بت</strong> (16 بايت) يُكتب بالنظام الست عشري لتجاوز نفاد عناوين <bdi dir="ltr">IPv4</bdi> واستيعاب مليارات أجهزة إنترنت الأشياء.</li>
+          </ul>
+        `,
+        example: {
+          given: `يُشغّل مستخدم في الوقت نفسه متصفح ويب (<bdi dir="ltr">HTTPS</bdi>) ومكالمة صوتية عبر الإنترنت (<bdi dir="ltr">VoIP</bdi>). حددي بروتوكول طبقة النقل الأنسب لكل تطبيق، ثم قارني طول عنوان <bdi dir="ltr">IPv4</bdi> و<bdi dir="ltr">IPv6</bdi> بالبت والبايت.`,
+          steps: [
+            `1) متصفح الويب (<bdi dir="ltr">HTTPS</bdi>، منفذ 443) يحتاج موثوقية تامة ووصول كل البيانات دون نقص ← يستخدم <bdi dir="ltr">TCP</bdi>.`,
+            `2) المكالمة الصوتية (<bdi dir="ltr">VoIP</bdi>) تتطلب سرعة فورية ولا تتحمل تأخير إعادة الإرسال ← تستخدم <bdi dir="ltr">UDP</bdi>.`,
+            `3) عنوان <bdi dir="ltr">IPv4</bdi> طوله <bdi dir="ltr">32 bits = 4 bytes</bdi>، بينما عنوان <bdi dir="ltr">IPv6</bdi> طوله <bdi dir="ltr">128 bits = 16 bytes</bdi> (أطول بـ 4 أضعاف في عدد البتات).`
+          ],
+          answer: `<bdi dir="ltr">TCP</bdi> لتصفح الويب، و<bdi dir="ltr">UDP</bdi> للمكالمات الصوتية؛ و<bdi dir="ltr">IPv4 = 32 bits (4 bytes)</bdi> مقابل <bdi dir="ltr">IPv6 = 128 bits (16 bytes)</bdi>.`
+        },
+        quiz: [
+          {
+            id: `c10q1`,
+            q: `ما طول عنوان IPv4 وطول عنوان IPv6 على الترتيب؟`,
+            options: [
+              `32 بت لـ IPv4 و 128 بت لـ IPv6`,
+              `16 بت لـ IPv4 و 32 بت لـ IPv6`,
+              `48 بت لـ IPv4 و 64 بت لـ IPv6`,
+              `64 بت لـ IPv4 و 256 بت لـ IPv6`
+            ],
+            correct: 0,
+            exp: `يتكون IPv4 من 32 بت (4 بايت)، بينما يتكون IPv6 من 128 بت (16 بايت).`
+          },
+          {
+            id: `c10q2`,
+            q: `لماذا تفضل تطبيقات المكالمات الصوتية (VoIP) بروتوكول UDP على TCP؟`,
+            options: [
+              `لأن UDP أسرع وأقل عبئاً ولا يسبب تأخير إعادة إرسال الحزم الصوتية المتأخرة`,
+              `لأن UDP يضمن وصول الحزم مرتين`,
+              `لأن TCP لا يعمل عبر الإنترنت`,
+              `لأن UDP يشفّر المكالمات تلقائياً`
+            ],
+            correct: 0,
+            exp: `تحتاج المكالمات المباشرة إلى تدفق فوري وزمن تأخير منخفض، وتأخير إعادة إرسال حزمة قديمة في TCP يضر بجودة الصوت.`
+          },
+          {
+            id: `c10q3`,
+            q: `ما وظيفة رقم المنفذ (Port Number) في طبقة النقل؟`,
+            options: [
+              `تحديد التطبيق أو الخدمة المستهدفة داخل الجهاز المستقبل (مثل 80 للويب)`,
+              `تحديد الموقع الجغرافي للمبنى`,
+              `تحويل البتات إلى ضوء في الألياف`,
+              `اكتشاف اصطدامات كابل Ethernet`
+            ],
+            correct: 0,
+            exp: `يميز رقم المنفذ بين التطبيقات المتعددة التي تعمل على نفس عنوان IP في الجهاز نفسه.`
+          }
+        ]
+      },
+      {
+        id: 11,
+        unit: `nettrans`,
+        title: `طبقات الشبكة والنقل (الجزء الثاني)`,
+        shortDesc: `عنونة الشبكات الفرعية (Subnetting)، قناع الشبكة (Subnet Mask)، العنونة غير الفئوية (CIDR)، وترجمة العناوين (NAT).`,
+        summaryHtml: `
+          <h3>1. بنية عنوان <bdi dir="ltr">IPv4</bdi> وقناع الشبكة (<bdi dir="ltr">Subnet Mask</bdi>)</h3>
+          <p>ينقسم عنوان <bdi dir="ltr">IPv4</bdi> إلى جزأين: <strong>معرّف الشبكة (<bdi dir="ltr">Network ID</bdi>)</strong> و<strong>معرّف المضيف (<bdi dir="ltr">Host ID</bdi>)</strong>. يحدد <strong>قناع الشبكة (<bdi dir="ltr">Subnet Mask</bdi>)</strong> موضع الفصل بينهما عبر وضع الآحاد (<bdi dir="ltr">1</bdi>) لجزء الشبكة والأصفار (<bdi dir="ltr">0</bdi>) لجزء الأجهزة.</p>
+          <h3>2. تقسيم الشبكات الفرعية (<bdi dir="ltr">Subnetting</bdi>) وتدوين <bdi dir="ltr">CIDR</bdi></h3>
+          <p>في التوجيه غير الفئوي (<bdi dir="ltr">CIDR</bdi>) يُكتب القناع بعدد بتات الشبكة مثل <bdi dir="ltr">/24</bdi> (يعادل <bdi dir="ltr">255.255.255.0</bdi>) أو <bdi dir="ltr">/26</bdi>. ولحساب عدد عناوين الأجهزة الصالحة للاستخدام في أي شبكة فرعية نستخدم الصيغة:</p>
+          <p class="aside-box"><strong>عدد الأجهزة الصالحة =</strong> <bdi dir="ltr">2^h - 2</bdi>، حيث <bdi dir="ltr">h</bdi> عدد بتات المضيف (<bdi dir="ltr">32 - prefix</bdi>)، ونطرح 2 لاستبعاد عنوان الشبكة (<bdi dir="ltr">Network Address</bdi>) وعنوان البث (<bdi dir="ltr">Broadcast Address</bdi>).</p>
+          <h3>3. العناوين الخاصة وترجمة عناوين الشبكة (<bdi dir="ltr">NAT</bdi>)</h3>
+          <p>خصصت المعايير نطاقات عناوين خاصة (<bdi dir="ltr">Private IP</bdi> مثل <bdi dir="ltr">10.0.0.0/8</bdi> و<bdi dir="ltr">192.168.0.0/16</bdi>) للاستخدام الداخلي فقط، وتقوم تقنية <strong><bdi dir="ltr">NAT</bdi></strong> في الموجه بترجمة عدة عناوين داخلية خاصة إلى عنوان عام (<bdi dir="ltr">Public IP</bdi>) واحد أو قليل عند الاتصال بالإنترنت.</p>
+        `,
+        example: {
+          given: `حصلت شركة على الشبكة <bdi dir="ltr">192.168.10.0/26</bdi>. احسبي: (أ) قناع الشبكة العشري، (ب) عدد عناوين الأجهزة الصالحة للتوزيع على الموظفين في هذه الشبكة الفرعية.`,
+          steps: [
+            `1) البادئة <bdi dir="ltr">/26</bdi> تعني أن 26 بتاً للشبكة، ويتبقى للمضيفين <bdi dir="ltr">h = 32 - 26 = 6 bits</bdi>.`,
+            `2) القناع العشري: أول 24 بتاً = <bdi dir="ltr">255.255.255</bdi>، والخانة الرابعة فيها بتّان (128 + 64 = 192) ← القناع هو <bdi dir="ltr">255.255.255.192</bdi>.`,
+            `3) عدد العناوين الكلي = <bdi dir="ltr">2^6 = 64</bdi> عنواناً، ونطرح عنوان الشبكة وعنوان البث: <bdi dir="ltr">64 - 2 = 62</bdi> جهازاً صالحاً.`
+          ],
+          answer: `القناع العشري هو <bdi dir="ltr">255.255.255.192</bdi>، وعدد عناوين الموظفين الصالحة للاستخدام = <bdi dir="ltr">62</bdi> عنواناً.`
+        },
+        quiz: [
+          {
+            id: `c11q1`,
+            q: `كم عدد عناوين الأجهزة الصالحة للتوزيع في شبكة فرعية قناعها /24 (أي 255.255.255.0)؟`,
+            options: [
+              `254 جهازاً`,
+              `256 جهازاً`,
+              `62 جهازاً`,
+              `126 جهازاً`
+            ],
+            correct: 0,
+            exp: `يتبقى 8 بتات للمضيف (32 - 24 = 8)، فيكون العدد = 2^8 - 2 = 256 - 2 = 254 جهازاً صالحاً.`
+          },
+          {
+            id: `c11q2`,
+            q: `ما وظيفة تقنية NAT (ترجمة عناوين الشبكة) في موجه الشركة؟`,
+            options: [
+              `ترجمة العناوين الداخلية الخاصة (Private IP) إلى عنوان عام (Public IP) للوصول للإنترنت`,
+              `توليد إشارات الواي فاي اللاسلكية`,
+              `زيادة حجم إطار Ethernet فوق 1500 بايت`,
+              `تبديل الأسلاك النحاسية بالألياف`
+            ],
+            correct: 0,
+            exp: `تسمح NAT لمئات الأجهزة الداخلية ذات العناوين الخاصة بمشاركة عنوان IP عام واحد أو عدد محدود من العناوين.`
+          },
+          {
+            id: `c11q3`,
+            q: `لماذا نطرح الرقم 2 عند حساب عدد الأجهزة الصالحة في أي شبكة فرعية IPv4؟`,
+            options: [
+              `لاستبعاد عنوان الشبكة نفسه (الأول) وعنوان البث Broadcast (الأخير)`,
+              `لإعطاء الموجه والطابعة عنوانين مخفيين دائماً`,
+              `لأن أول عنوانين محجوزان لبروتوكول HTTP`,
+              `لتوفير الطاقة في المحول`
+            ],
+            correct: 0,
+            exp: `أول عنوان يحدد هوية الشبكة وآخر عنوان مخصص للبث لجميع الأجهزة، فلا يُمنحان لجهاز مفرد.`
+          }
+        ]
+      },
+      {
+        id: 12,
+        unit: `nettrans`,
+        title: `طبقات الشبكة والنقل (الجزء الثالث)`,
+        shortDesc: `ترجمة العناوين الديناميكية (DHCP)، نظام أسماء النطاقات (DNS)، والمصافحة الثلاثية في TCP وإدارة الجلسات.`,
+        summaryHtml: `
+          <h3>1. التوزيع التلقائي للعناوين (<bdi dir="ltr">DHCP</bdi>) وربط <bdi dir="ltr">ARP</bdi></h3>
+          <ul>
+            <li><strong>بروتوكول <bdi dir="ltr">DHCP</bdi>:</strong> يمنح الأجهزة الجديدة عنوان <bdi dir="ltr">IP</bdi> وقناع الشبكة والبوابة الافتراضية (<bdi dir="ltr">Default Gateway</bdi>) وعنوان <bdi dir="ltr">DNS</bdi> تلقائياً لفترة إيجار محددة (<bdi dir="ltr">Lease Time</bdi>).</li>
+            <li><strong>بروتوكول <bdi dir="ltr">ARP</bdi>:</strong> يحل عنوان <bdi dir="ltr">IP</bdi> المنطقي داخل الشبكة المحلية إلى عنوان <bdi dir="ltr">MAC</bdi> الفيزيائي اللازم لبناء إطار <bdi dir="ltr">Ethernet</bdi>.</li>
+          </ul>
+          <h3>2. نظام أسماء النطاقات (<bdi dir="ltr">DNS</bdi>)</h3>
+          <p>يترجم أسماء النطاقات السهلة للبشر (مثل <bdi dir="ltr">kau.edu.sa</bdi>) إلى عناوين <bdi dir="ltr">IP</bdi> الرقمية التي تفهمها الموجهات، عبر تسلسل هرمي من الخوادم المحلية والجذرية وخوادم النطاق الأعلى (<bdi dir="ltr">TLD</bdi>).</p>
+          <h3>3. إنشاء اتصال <bdi dir="ltr">TCP</bdi> (المصافحة الثلاثية)</h3>
+          <p>قبل إرسال بيانات التطبيق، ينفذ <bdi dir="ltr">TCP</bdi> ثلاث خطوات تضمن موثوقية الجلسة:</p>
+          <ul>
+            <li><strong>الخطوة 1 (<bdi dir="ltr">SYN</bdi>):</strong> يرسل العميل طلب تزامن برقم تسلسلي ابتدائي.</li>
+            <li><strong>الخطوة 2 (<bdi dir="ltr">SYN-ACK</bdi>):</strong> يرد الخادم بالموافقة والإقرار مع رقمه التسلسلي.</li>
+            <li><strong>الخطوة 3 (<bdi dir="ltr">ACK</bdi>):</strong> يؤكد العميل الاستلام، ويبدأ تبادل البيانات الفعلي.</li>
+          </ul>
+        `,
+        example: {
+          given: `وصل جهاز طالبة جديد إلى شبكة الجامعة وطلب فتح موقع إلكتروني. رتبي البروتوكولات والعمليات التي تحدث بالترتيب الصحيح قبل بدء عرض الصفحة.`,
+          steps: [
+            `1) يحصل الجهاز على عنوان <bdi dir="ltr">IP</bdi> والبوابة الافتراضية وخادم الأسماء تلقائياً عبر <strong><bdi dir="ltr">DHCP</bdi></strong>.`,
+            `2) يرسل الجهاز اسم الموقع إلى خادم <strong><bdi dir="ltr">DNS</bdi></strong> للحصول على عنوان <bdi dir="ltr">IP</bdi> الخاص بالخادم.`,
+            `3) لمعرفة عنوان <bdi dir="ltr">MAC</bdi> للبوابة الافتراضية (<bdi dir="ltr">Router</bdi>) في الشبكة المحلية يستخدم بروتوكول <strong><bdi dir="ltr">ARP</bdi></strong>.`,
+            `4) ينشئ اتصالاً موثوقاً مع خادم الويب عبر <strong>المصافحة الثلاثية (<bdi dir="ltr">TCP SYN → SYN-ACK → ACK</bdi>)</strong> ثم يرسل طلب <bdi dir="ltr">HTTP</bdi>.`
+          ],
+          answer: `التسلسل الصحيح هو: <bdi dir="ltr">DHCP</bdi> ← <bdi dir="ltr">DNS</bdi> ← <bdi dir="ltr">ARP</bdi> ← <bdi dir="ltr">TCP 3-Way Handshake</bdi> ← <bdi dir="ltr">HTTP</bdi>.`
+        },
+        quiz: [
+          {
+            id: `c12q1`,
+            q: `ما الغرض من بروتوكول ARP داخل الشبكة المحلية؟`,
+            options: [
+              `معرفة عنوان MAC الفيزيائي المقابل لعنوان IP منطقي معروف`,
+              `تحويل اسم الموقع إلى عنوان IP`,
+              `تشفير كلمات المرور`,
+              `ضغط ملفات الفيديو`
+            ],
+            correct: 0,
+            exp: `يربط ARP (Address Resolution Protocol) بين عنوان IP وعنوان MAC لتتمكن طبقة ربط البيانات من إرسال الإطار.`
+          },
+          {
+            id: `c12q2`,
+            q: `ما الترتيب الصحيح لرسائل المصافحة الثلاثية (3-Way Handshake) في TCP؟`,
+            options: [
+              `SYN ← SYN-ACK ← ACK`,
+              `ACK ← SYN ← FIN`,
+              `HTTP ← TCP ← IP`,
+              `DISCOVER ← OFFER ← REQUEST`
+            ],
+            correct: 0,
+            exp: `تبدأ المصافحة بطلب SYN ثم رد SYN-ACK ثم إقرار نهائي ACK.`
+          },
+          {
+            id: `c12q3`,
+            q: `أي بروتوكول يمنح الأجهزة المتصلة بالشبكة عنوان IP تلقائياً دون إدخال يدوي؟`,
+            options: [
+              `DHCP`,
+              `DNS`,
+              `SMTP`,
+              `ICMP`
+            ],
+            correct: 0,
+            exp: `يتولى DHCP (Dynamic Host Configuration Protocol) توزيع عناوين IP وإعدادات الشبكة تلقائياً.`
+          }
+        ]
+      },
+      {
+        id: 13,
+        unit: `nettrans`,
+        title: `طبقات الشبكة والنقل (الجزء الرابع)`,
+        shortDesc: `التوجيه (Routing) وجداول التوجيه، مقارنة خوارزميات التوجيه الثابت والديناميكي (Distance Vector vs Link State)، ومفهوم جودة الخدمة QoS.`,
+        summaryHtml: `
+          <h3>1. آلية عمل الموجه (<bdi dir="ltr">Router</bdi>) وجداول التوجيه</h3>
+          <p>يعمل الموجه في <strong>طبقة الشبكة</strong>، ويفحص عنوان <bdi dir="ltr">IP</bdi> الوجهة في كل حزمة ثم يبحث في <strong>جدول التوجيه (<bdi dir="ltr">Routing Table</bdi>)</strong> لاختيار أفضل مسار نحو القفزة التالية (<bdi dir="ltr">Next Hop</bdi>). بخلاف المحول (<bdi dir="ltr">Switch</bdi>)، يفك الموجه تغليف إطار ربط البيانات القديم وينشئ إطاراً جديداً عند كل قفزة.</p>
+          <h3>2. التوجيه الثابت والديناميكي (<bdi dir="ltr">Static vs Dynamic Routing</bdi>)</h3>
+          <ul>
+            <li><strong>التوجيه الثابت (<bdi dir="ltr">Static</bdi>):</strong> يدخله مدير الشبكة يدوياً؛ بسيط وآمن للشبكات الصغيرة لكنه لا يتكيف تلقائياً مع انقطاع المسارات.</li>
+            <li><strong>التوجيه الديناميكي (<bdi dir="ltr">Dynamic</bdi>):</strong> تتبادل الموجهات تحديثات المسارات تلقائياً، وينقسم إلى نوعين رئيسيين:
+              <ul>
+                <li><strong>متجه المسافة (<bdi dir="ltr">Distance Vector</bdi> مثل <bdi dir="ltr">RIP</bdi>):</strong> يعتمد على أقل عدد من القفزات (<bdi dir="ltr">Hop Count</bdi>).</li>
+                <li><strong>حالة الوصلة (<bdi dir="ltr">Link State</bdi> مثل <bdi dir="ltr">OSPF</bdi>):</strong> يبني خريطة كاملة لطوبولوجيا الشبكة ويأخذ سرعة الروابط وحالتها في الحسبان، لذا يتقارب (<bdi dir="ltr">Converges</bdi>) بشكل أسرع في الشبكات الكبيرة.</li>
+              </ul>
+            </li>
+          </ul>
+          <h3>3. التوجيه متعدد البث (<bdi dir="ltr">Multicast</bdi>) وجودة الخدمة (<bdi dir="ltr">QoS</bdi>)</h3>
+          <p>تعطي آليات <strong>جودة الخدمة (<bdi dir="ltr">QoS</bdi>)</strong> أولوية في الطوابير لحزم الصوت والفيديو الحساسة للتأخير مقارنة بحزم البريد الإلكتروني وتنزيل الملفات.</p>
+        `,
+        example: {
+          given: `توجد طريقان من موجه الفرع إلى المقر الرئيسي: المسار (أ) عبر <strong>قفزتين (<bdi dir="ltr">2 Hops</bdi>)</strong> بسرعة <bdi dir="ltr">10 Mbps</bdi>، والمسار (ب) عبر <strong>3 قفزات (<bdi dir="ltr">3 Hops</bdi>)</strong> بألياف ضوئية سرعتها <bdi dir="ltr">10 Gbps</bdi>. أي مسار يختاره بروتوكول <bdi dir="ltr">RIP</bdi> وأيهما يفضله <bdi dir="ltr">OSPF</bdi>؟`,
+          steps: [
+            `1) يعتمد بروتوكول <bdi dir="ltr">RIP</bdi> (متجه المسافة) على <strong>عدد القفزات فقط</strong> دون النظر لسرعة الخط، لذا سيختار المسار (أ) لأن فيه قفزتين فقط.`,
+            `2) يعتمد بروتوكول <bdi dir="ltr">OSPF</bdi> (حالة الوصلة) على <strong>التكلفة المحسوبة من عرض النطاق الترددي (<bdi dir="ltr">Bandwidth</bdi>)</strong>، لذا يدرك أن خط <bdi dir="ltr">10 Gbps</bdi> أسرع بألف مرة فيختار المسار (ب).`
+          ],
+          answer: `يختار <bdi dir="ltr">RIP</bdi> المسار (أ) الأقل قفزات، بينما يختار <bdi dir="ltr">OSPF</bdi> المسار (ب) الأعلى سعة وأداءً.`
+        },
+        quiz: [
+          {
+            id: `c13q1`,
+            q: `ما المقياس الذي يستخدمه بروتوكول التوجيه RIP لتحديد أفضل مسار؟`,
+            options: [
+              `عدد القفزات (Hop Count)`,
+              `عدد المستخدمين في المبنى`,
+              `حجم شاشة الخادم`,
+              `نوع نظام التشغيل`
+            ],
+            correct: 0,
+            exp: `يُعد RIP من بروتوكولات Distance Vector التي تقيس المسار الأفضل بأقل عدد قفزات بين الموجهات.`
+          },
+          {
+            id: `c13q2`,
+            q: `لماذا يتفوق بروتوكول OSPF (حالة الوصلة) في الشبكات المؤسسية الكبيرة على RIP؟`,
+            options: [
+              `لأنه يبني خريطة كاملة للشبكة ويأخذ سرعة الروابط بالاعتبار ويتقارب بسرعة عند حدوث أعطال`,
+              `لأنه توجيه يدوي لا يتغير أبداً`,
+              `لأنه يعمل في الطبقة الفيزيائية فقط`,
+              `لأنه يمنع استخدام عنوان IP`
+            ],
+            correct: 0,
+            exp: `يعتمد OSPF على Link State وحساب التكلفة وفق سرعة الخطوط، مما يجعله أسرع وأدق في الشبكات الكبيرة.`
+          },
+          {
+            id: `c13q3`,
+            q: `في أي طبقة يعمل الموجه (Router) وبأي عنوان يتخذ قرار التوجيه؟`,
+            options: [
+              `طبقة الشبكة اعتماداً على عنوان IP الوجهة`,
+              `الطبقة الفيزيائية اعتماداً على الجهد الكهربائي`,
+              `طبقة التطبيقات اعتماداً على نوع الخط`,
+              `طبقة ربط البيانات فقط دون عناوين IP`
+            ],
+            correct: 0,
+            exp: `يعمل الموجه في طبقة الشبكة ويتخذ قرار التوجيه بناءً على عنوان IP الوجهة وجدول التوجيه.`
+          }
+        ]
+      },
+      {
+        id: 14,
+        unit: `lan`,
+        title: `الشبكات المحلية (الجزء الأول)`,
+        shortDesc: `مكونات الشبكة المحلية السلكية (Wired Ethernet)، عمل المحولات (Cut-Through 64 bytes vs Store-and-Forward)، وتقنية CSMA/CD.`,
+        summaryHtml: `
+          <h3>1. مكونات الشبكة المحلية السلكية (<bdi dir="ltr">Wired Ethernet LAN</bdi>)</h3>
+          <p>تتكون الشبكة المحلية (<bdi dir="ltr">LAN</bdi>) من بطاقات واجهة الشبكة (<bdi dir="ltr">NICs</bdi>) بعناوين <bdi dir="ltr">MAC</bdi> فريدة، وكابلات (<bdi dir="ltr">UTP Cat5e/6</bdi> أو ألياف ضوئية)، ومحولات (<bdi dir="ltr">Switches</bdi>) تربط الأجهزة في طوبولوجيا نجمية (<bdi dir="ltr">Star Topology</bdi>).</p>
+          <h3>2. طرق تمرير الإطارات في المحول (<bdi dir="ltr">Switch Forwarding</bdi>)</h3>
+          <ul>
+            <li><strong>التخزين والتمرير (<bdi dir="ltr">Store-and-Forward</bdi>):</strong> ينتظر المحول استلام الإطار كاملاً ويفحص <bdi dir="ltr">CRC</bdi> قبل إعادة إرساله.</li>
+            <li><strong>القطع المباشر (<bdi dir="ltr">Cut-Through Switching</bdi>):</strong> وفقاً للمصدر، <strong>تتم قراءة وتخزين أول 64 بايت من الإطار فقط</strong> (التي تحتوي على جميع معلومات الرأس للإطار)، وإذا ظهرت جميع بيانات الرأس بشكل صحيح، يفترض المحول أن باقي الإطار خالٍ من الأخطاء ويبدأ في الإرسال فوراً لتقليل زمن التأخير.</li>
+          </ul>
+          <h3>3. التحكم بالوصول إلى وسائط الإرسال (<bdi dir="ltr">Media Access Control</bdi>)</h3>
+          <p>وفقاً للمصدر:</p>
+          <ul>
+            <li>عندما تشترك عدة أجهزة كمبيوتر في نفس الدائرة (<strong>دائرة متعددة النقاط</strong>)، فمن المهم التحكم في وصولها إلى الوسائط.</li>
+            <li>إذا أرسل جهازان على نفس الدائرة في الوقت نفسه فسيصبح إرسالهما مشوّهاً (<bdi dir="ltr">Collision</bdi>)، لذا يجب منع الاصطدامات أو توفير طريقة للتعافي منها.</li>
+            <li>يستخدم <bdi dir="ltr">Ethernet</bdi> تقنية التحكم القائمة على التنازع المسماة <strong>الوصول المتعدد بحساس الناقل مع اكتشاف الاصطدام (<bdi dir="ltr">CSMA/CD</bdi>)</strong>؛ أما في المحولات الحديثة ذات التوصيل المزدوج الكامل (<bdi dir="ltr">Full-Duplex Switched Ethernet</bdi>) فيُخصص مسار مستقل لكل منفذ فتختفي التصادمات عملياً.</li>
+          </ul>
+        `,
+        diagramSvg: `
+          <svg viewBox="0 0 660 175" role="img" aria-label="آلية Cut-Through Switching وفحص أول 64 بايت">
+            <rect x="8" y="8" width="644" height="159" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="330" y="30" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">مبدأ Cut-Through Switching في المحول (Switch)</text>
+            <rect x="34" y="54" width="170" height="70" rx="4" fill="var(--primary-container)" stroke="var(--outline)"/>
+            <text x="119" y="84" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">أول 64 بايت من الإطار</text>
+            <text x="119" y="103" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11" fill="var(--on-primary-container)">معلومات الرأس (تُقرأ وتُخزّن)</text>
+            <rect x="210" y="54" width="230" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-dasharray="4 3"/>
+            <text x="325" y="84" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface-variant)">بقية حمولة الإطار</text>
+            <text x="325" y="103" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="10" fill="var(--secondary)">يبدأ الإرسال فوراً إذا صحّت بيانات الرأس</text>
+            <rect x="466" y="54" width="160" height="70" rx="4" fill="var(--secondary)"/>
+            <text x="546" y="84" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary)">منفذ الخروج</text>
+            <text x="546" y="103" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="10" fill="var(--primary-container)">أقل تأخير زمني (Low Latency)</text>
+          </svg>
+        `,
+        example: {
+          given: `يستقبل محول يعمل بنمط <bdi dir="ltr">Cut-Through Switching</bdi> إطار <bdi dir="ltr">Ethernet</bdi> بحجم إجمالي <bdi dir="ltr">1500 bytes</bdi> عبر رابط سرعته <bdi dir="ltr">100 Mbps</bdi>. كم بايتاً يقرأ المحول قبل بدء إعادة الإرسال، وكم الزمن التقريبي لانتظار تلك البايتات مقارنة بانتظار الإطار كاملاً في <bdi dir="ltr">Store-and-Forward</bdi>؟`,
+          steps: [
+            `1) في نمط <bdi dir="ltr">Cut-Through</bdi> يقرأ المحول أول <strong><bdi dir="ltr">64 bytes</bdi></strong> (أي <bdi dir="ltr">64 × 8 = 512 bits</bdi>) التي تحوي معلومات الرأس.`,
+            `2) زمن القراءة في <bdi dir="ltr">Cut-Through</bdi> = <bdi dir="ltr">512 bits / 100,000,000 bps = 5.12 microseconds</bdi>.`,
+            `3) بينما في <bdi dir="ltr">Store-and-Forward</bdi> ينتظر الإطار كاملاً (<bdi dir="ltr">1500 × 8 = 12,000 bits</bdi>) ← الزمن = <bdi dir="ltr">120 microseconds</bdi>.`
+          ],
+          answer: `يبدأ المحول الإرسال بعد فحص <strong><bdi dir="ltr">64 bytes</bdi></strong> فقط (بعد <bdi dir="ltr">5.12 µs</bdi> بدلاً من <bdi dir="ltr">120 µs</bdi>) بافتراض سلامة بقية الإطار عند صحة الرأس.`
+        },
+        quiz: [
+          {
+            id: `c14q1`,
+            q: `كم بايتاً يقرأ المحول ويخزنه من بداية الإطار في آلية Cut-Through Switching قبل بدء الإرسال؟`,
+            options: [
+              `أول 64 بايت من الإطار`,
+              `أول 4 بايتات فقط`,
+              `الإطار كاملاً حتى 1500 بايت`,
+              `أول 512 بايت`
+            ],
+            correct: 0,
+            exp: `يفحص المحول أول 64 بايت المحتوية على معلومات الرأس، وإذا بدت سليمة يبدأ الإرسال بافتراض خلو الباقي من الأخطاء.`
+          },
+          {
+            id: `c14q2`,
+            q: `ما التقنية القائمة على التنازع التي يستخدمها Wired Ethernet للتحكم في الوصول للوسائط؟`,
+            options: [
+              `CSMA/CD (الوصول المتعدد بحساس الناقل مع اكتشاف الاصطدام)`,
+              `توزيع التردد WDM`,
+              `Token Ring`,
+              `المصافحة الثلاثية`
+            ],
+            correct: 0,
+            exp: `تعتمد شبكات Ethernet المشتركة على CSMA/CD لمنع التصادمات أو التعافي منها عند إرسال جهازين في الوقت نفسه.`
+          },
+          {
+            id: `c14q3`,
+            q: `ماذا يحدث إذا أرسل جهازا حاسوب على نفس الدائرة متعددة النقاط في الوقت نفسه دون تحكم؟`,
+            options: [
+              `يصبح الإرسال مشوهاً بسبب حدوث اصطدام (Collision)`,
+              `تتضاعف سرعة الشبكة تلقائياً`,
+              `يتحول الكابل إلى ألياف ضوئية`,
+              `تُحذف عناوين DNS`
+            ],
+            correct: 0,
+            exp: `تتداخل الإشارتان عند الإرسال المتزامن على نفس الدائرة ويصبح الإرسال مشوهاً.`
+          }
+        ]
+      },
+      {
+        id: 15,
+        unit: `lan`,
+        title: `الشبكات المحلية (الجزء الثاني)`,
+        shortDesc: `الشبكات المحلية اللاسلكية (WLAN / Wi-Fi IEEE 802.11)، تقنية CSMA/CA، الشبكات الافتراضية VLANs، وتأمين وتحسين أداء الشبكة المحلية.`,
+        summaryHtml: `
+          <h3>1. الشبكات المحلية اللاسلكية (<bdi dir="ltr">WLAN / Wi-Fi IEEE 802.11</bdi>)</h3>
+          <p>تعتمد الشبكات المحلية اللاسلكية على نقاط الوصول (<bdi dir="ltr">Access Points - APs</bdi>) التي توصل الأجهزة اللاسلكية بالشبكة السلكية عبر ترددات راديوية (مثل <bdi dir="ltr">2.4 GHz</bdi> و<bdi dir="ltr">5 GHz</bdi> و<bdi dir="ltr">6 GHz</bdi>) وبمعايير <bdi dir="ltr">802.11n/ac/ax (Wi-Fi 6)</bdi>.</p>
+          <h3>2. التحكم بالوصول اللاسلكي (<bdi dir="ltr">CSMA/CA</bdi>)</h3>
+          <p>بما أن أجهزة الواي فاي لا تستطيع الاستماع وكشف الاصطدام أثناء الإرسال بسهولة كالأسلاك (مشكلة العقدة المخفية <bdi dir="ltr">Hidden Node</bdi>)، تستخدم <bdi dir="ltr">802.11</bdi> تقنية <strong>الوصول المتعدد بحساس الناقل مع تجنب الاصطدام (<bdi dir="ltr">CSMA/CA</bdi>)</strong> عبر فترات انتظار ورسائل اختيارية (<bdi dir="ltr">RTS/CTS</bdi>) قبل الإرسال.</p>
+          <h3>3. الشبكات المحلية الافتراضية (<bdi dir="ltr">VLANs</bdi>) وتحسين الأداء والأمان</h3>
+          <ul>
+            <li><strong><bdi dir="ltr">VLANs</bdi>:</strong> تقسيم شبكة محلية فيزيائية واحدة برمجياً داخل المحولات لعزل حركة مرور الأقسام (مثل قسم المالية عن قسم الضيوف) وتقليل نطاقات البث (<bdi dir="ltr">Broadcast Domains</bdi>).</li>
+            <li><strong>أمان الشبكة المحلية:</strong> تشفير الواي فاي بمعيار <bdi dir="ltr">WPA2/WPA3</bdi>، التحقق المركزي <bdi dir="ltr">802.1X</bdi>، وتعطيل المنافذ غير المستخدمة في المحولات.</li>
+          </ul>
+        `,
+        example: {
+          given: `شركة تمتلك محولاً واحداً يضم 48 منفذاً، وتريد فصل أجهزة قسم المحاسبة (16 جهازاً) عن أجهزة الزوار (12 جهازاً) أمنياً ومنع بث <bdi dir="ltr">ARP/Broadcast</bdi> بينهما دون شراء محول ثانٍ، مع تأمين شبكة الواي فاي للزوار.`,
+          steps: [
+            `1) لتقسيم المحول الواحد منطقياً إلى شبكتين معزولتين نُنشئ شبكتين افتراضيتين <strong><bdi dir="ltr">VLAN 10</bdi> للمحاسبة</strong> و<strong><bdi dir="ltr">VLAN 20</bdi> للزوار</strong>.`,
+            `2) بهذا الإجراء تبقى حزم البث لكل قسم محصورة داخله ولا يرى الزوار أجهزة المحاسبة.`,
+            `3) لتأمين نقطة الوصول اللاسلكية نفعّل تشفير <strong><bdi dir="ltr">WPA3</bdi></strong> (أو <bdi dir="ltr">WPA2</bdi>)، وتعمل الشبكة اللاسلكية ببروتوكول <bdi dir="ltr">CSMA/CA</bdi>.`
+          ],
+          answer: `الحل الأمثل هو تقسيم المحول باستخدام <bdi dir="ltr">VLANs</bdi> وتفعيل تشفير <bdi dir="ltr">WPA2/WPA3</bdi> على شبكة <bdi dir="ltr">802.11</bdi>.`
+        },
+        quiz: [
+          {
+            id: `c15q1`,
+            q: `ما التقنية المستخدمة في الشبكات اللاسلكية (Wi-Fi 802.11) للتحكم في الوصول للوسيط بدلاً من CSMA/CD؟`,
+            options: [
+              `CSMA/CA (تجنب الاصطدام)`,
+              `Cut-Through 64-byte`,
+              `Token Passing السلكي`,
+              `WDM الضوئي`
+            ],
+            correct: 0,
+            exp: `تستخدم شبكات 802.11 اللاسلكية تقنية CSMA/CA لتجنب الاصطدام قبل وقوعه نظراً لصعوبة اكتشافه لاسلكياً.`
+          },
+          {
+            id: `c15q2`,
+            q: `ما الفائدة الرئيسية من استخدام الشبكات المحلية الافتراضية (VLANs) داخل المؤسسة؟`,
+            options: [
+              `عزل الأقسام منطقياً وتقليل نطاقات البث ورفع الأمان دون شراء أجهزة فيزيائية إضافية`,
+              `إلغاء الحاجة إلى طبقة التطبيقات`,
+              `تحويل كابلات النحاس إلى موجات راديو`,
+              `زيادة التصادمات بين الأجهزة`
+            ],
+            correct: 0,
+            exp: `تقسم VLANs المحول برمجياً إلى شبكات مستقلة تعزل الأقسام وتحسن الأمان والأداء.`
+          },
+          {
+            id: `c15q3`,
+            q: `أي معيار تشفير يمثل الحماية الموصى بها حالياً لشبكات Wi-Fi المؤسسية؟`,
+            options: [
+              `WPA3 / WPA2`,
+              `WEP الضعيف`,
+              `بدون كلمة مرور (Open)`,
+              `ASCII-7`
+            ],
+            correct: 0,
+            exp: `يوفر معيار WPA3 (وقبله WPA2) تشفيراً قوياً لحركة البيانات اللاسلكية، على عكس WEP المخترق.`
+          }
+        ]
+      }
+    ];
+
+    // Flatten all questions for the Comprehensive Exam (45 questions across all 15 chapters!)
+    const ALL_EXAM_QUESTIONS = [];
+    CHAPTERS_DATA.forEach(chap => {
+      chap.quiz.forEach(q => {
+        ALL_EXAM_QUESTIONS.push({
+          id: q.id,
+          chapterId: chap.id,
+          chapterTitle: chap.title,
+          unit: chap.unit,
+          q: q.q,
+          options: q.options,
+          correct: q.correct,
+          exp: q.exp
+        });
+      });
+    });
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeView: `overview`,
+      currentChapterId: 1,
+      termIndex: 0,
+      streakDays: 0,
+      lastActiveDate: ``,
+      // chapterProgress[id] = { summaryRead: bool, exampleDone: bool, manuallyDone: bool, quizAnswers: { qid: chosenIdx } }
+      chapterProgress: {},
+      // mistakes = [{ id, chapterId, chapterTitle, unit, q, options, correct, chosen, exp, savedAt }]
+      mistakes: [],
+      exampleVisible: true
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentExamSession = null;
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getYesterdayDateStr() {
+      const now = new Date();
+      now.setDate(now.getDate() - 1);
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function recordDailyActivity() {
+      const today = getTodayDateStr();
+      if (appState.lastActiveDate === today) {
+        if (appState.streakDays < 1) appState.streakDays = 1;
+        return;
+      }
+      if (appState.lastActiveDate === getYesterdayDateStr()) {
+        appState.streakDays = (appState.streakDays || 0) + 1;
+      } else {
+        appState.streakDays = 1;
+      }
+      appState.lastActiveDate = today;
+    }
+
+    function getChapterState(chapId) {
+      const key = String(chapId);
+      if (!appState.chapterProgress[key]) {
+        appState.chapterProgress[key] = {
+          summaryRead: false,
+          exampleDone: false,
+          manuallyDone: false,
+          quizAnswers: {}
+        };
+      }
+      return appState.chapterProgress[key];
+    }
+
+    function computeChapterPct(chap) {
+      const st = getChapterState(chap.id);
+      if (st.manuallyDone) return 100;
+      let pts = 0;
+      if (st.summaryRead) pts += 34;
+      if (st.exampleDone) pts += 33;
+      const totalQ = chap.quiz.length;
+      const answeredCount = chap.quiz.filter(q => typeof st.quizAnswers[q.id] === 'number').length;
+      if (totalQ > 0) {
+        pts += Math.round((answeredCount / totalQ) * 33);
+      }
+      return Math.min(100, pts);
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient host errors gracefully
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), loaded);
+            if (!appState.chapterProgress) appState.chapterProgress = {};
+            if (!Array.isArray(appState.mistakes)) appState.mistakes = [];
+          }
+        }
+      } catch (err) {
+        // Fallback to clean default state
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('status-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => {
+        el.classList.remove('is-visible');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. VIEW NAVIGATION & KPI RENDERING
+    // =========================================================================
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      const views = ['overview', 'chapter', 'exam', 'mistakes'];
+      views.forEach(v => {
+        const panel = document.getElementById(`view-${v}`);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (panel) panel.classList.toggle('hidden', v !== viewName);
+        if (navBtn) navBtn.classList.toggle('is-active', v === viewName);
+      });
+
+      if (viewName === 'overview') {
+        renderOverview();
+      } else if (viewName === 'chapter') {
+        renderChapterWorkspace(appState.currentChapterId);
+      } else if (viewName === 'mistakes') {
+        renderMistakesView();
+      }
+      saveState();
+      refreshIcons();
+    }
+
+    function renderKPIs() {
+      let totalPctSum = 0;
+      let completedCount = 0;
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+
+      CHAPTERS_DATA.forEach(chap => {
+        const pct = computeChapterPct(chap);
+        totalPctSum += pct;
+        if (pct === 100) completedCount += 1;
+        const st = getChapterState(chap.id);
+        chap.quiz.forEach(q => {
+          if (typeof st.quizAnswers[q.id] === 'number') {
+            totalAnswered += 1;
+            if (st.quizAnswers[q.id] === q.correct) totalCorrect += 1;
+          }
+        });
+      });
+
+      const overallPct = Math.round(totalPctSum / CHAPTERS_DATA.length);
+      const pctEl = document.getElementById('kpi-overall-pct');
+      const barEl = document.getElementById('kpi-overall-bar');
+      const compEl = document.getElementById('kpi-completed-count');
+      const avgEl = document.getElementById('kpi-quiz-avg');
+      const streakEl = document.getElementById('kpi-streak-days');
+      const streakHint = document.getElementById('kpi-streak-hint');
+      const mistEl = document.getElementById('kpi-mistakes-count');
+      const badgeEl = document.getElementById('nav-mistakes-badge');
+
+      if (pctEl) pctEl.textContent = `${overallPct}%`;
+      if (barEl) {
+        barEl.style.width = `${overallPct}%`;
+        barEl.classList.toggle('is-done', overallPct === 100);
+      }
+      if (compEl) compEl.textContent = `${completedCount} / ${CHAPTERS_DATA.length}`;
+      if (avgEl) {
+        avgEl.textContent = totalAnswered > 0
+          ? `متوسط الاختبارات القصيرة: ${Math.round((totalCorrect / totalAnswered) * 100)}%`
+          : `متوسط الاختبارات القصيرة: —`;
+      }
+      if (streakEl) {
+        const days = appState.streakDays || 0;
+        streakEl.textContent = days === 1 ? `يوم واحد` : `${days} أيام`;
+      }
+      if (streakHint) {
+        streakHint.textContent = appState.lastActiveDate
+          ? `آخر نشاط مسجل: ${appState.lastActiveDate}`
+          : `ابدئي أول درس أو اختبار لتسجيل اليوم الأول`;
+      }
+      const mCount = appState.mistakes.length;
+      if (mistEl) mistEl.textContent = String(mCount);
+      if (badgeEl) badgeEl.textContent = String(mCount);
+    }
+
+    function renderTermOfDay() {
+      const idx = Math.abs(appState.termIndex || 0) % TERMS_BANK.length;
+      const term = TERMS_BANK[idx];
+      const titleEl = document.getElementById('term-title');
+      const enEl = document.getElementById('term-en');
+      const defEl = document.getElementById('term-def');
+      const exEl = document.getElementById('term-example');
+      const chEl = document.getElementById('term-chapter');
+
+      if (titleEl) titleEl.textContent = term.ar;
+      if (enEl) enEl.innerHTML = `<bdi dir="ltr">${term.en}</bdi>`;
+      if (defEl) defEl.textContent = term.def;
+      if (exEl) exEl.textContent = `مثال: ${term.example}`;
+      if (chEl) chEl.textContent = `الموقع في المنهج: ${term.chapter}`;
+    }
+
+    function cycleTermOfDay() {
+      appState.termIndex = ((appState.termIndex || 0) + 1) % TERMS_BANK.length;
+      renderTermOfDay();
+      saveState();
+    }
+
+    function renderChaptersGrid() {
+      const grid = document.getElementById('chapters-grid');
+      if (!grid) return;
+
+      const searchEl = document.getElementById('chapter-search');
+      const unitEl = document.getElementById('unit-filter');
+      const statusEl = document.getElementById('status-filter');
+
+      const query = (searchEl ? searchEl.value : ``).trim().toLowerCase();
+      const unitVal = unitEl ? unitEl.value : `all`;
+      const statusVal = statusEl ? statusEl.value : `all`;
+
+      const filtered = CHAPTERS_DATA.filter(chap => {
+        if (unitVal !== 'all' && chap.unit !== unitVal) return false;
+        const pct = computeChapterPct(chap);
+        if (statusVal === 'todo' && pct > 0) return false;
+        if (statusVal === 'inprogress' && (pct === 0 || pct === 100)) return false;
+        if (statusVal === 'done' && pct < 100) return false;
+        if (query) {
+          const haystack = `${chap.title} ${chap.shortDesc} ${chap.summaryHtml}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3 class="section-heading">لا توجد شباتر مطابقة للبحث</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">جرّبي مسح نص البحث أو تغيير مرشح المحور والحالة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(chap => {
+        const pct = computeChapterPct(chap);
+        const st = getChapterState(chap.id);
+        const numStr = String(chap.id).padStart(2, '0');
+        const isDone = pct === 100;
+        const answeredCount = chap.quiz.filter(q => typeof st.quizAnswers[q.id] === 'number').length;
+
+        return `
+          <div class="chapter-card-wrap">
+            <article class="chapter-card ${isDone ? 'is-completed' : ''}">
+              <div>
+                <div class="chapter-card-top">
+                  <span class="index-num">${numStr}</span>
+                  <span class="${isDone ? 'chip-pine' : 'chip-slate'}">${isDone ? 'منجز' : UNIT_LABELS[chap.unit]}</span>
+                </div>
+                <h3 class="chapter-card-title">${chap.title}</h3>
+                <p class="chapter-card-desc">${chap.shortDesc}</p>
+              </div>
+
+              <div>
+                <div class="chapter-card-meta">
+                  <span>نسبة الإنجاز: <strong>${pct}%</strong></span>
+                  <span>الاختبار: ${answeredCount}/${chap.quiz.length}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill ${isDone ? 'is-done' : ''}" style="width: ${pct}%;"></div>
+                </div>
+                <div class="chapter-card-actions" style="margin-top: var(--space-sm);">
+                  <button type="button" class="btn btn-primary btn-sm" data-chap="${chap.id}" onclick="openChapter(Number(this.dataset.chap))">
+                    <span>افتحي الشابتر</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" data-chap="${chap.id}" onclick="toggleCardQuickDone(Number(this.dataset.chap))">
+                    <span>${isDone ? 'إلغاء الإنجاز' : 'تحديد كمنجز'}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOverview() {
+      renderKPIs();
+      renderTermOfDay();
+      renderChaptersGrid();
+    }
+
+    function openChapter(chapId) {
+      appState.currentChapterId = chapId;
+      switchView('chapter');
+    }
+
+    function toggleCardQuickDone(chapId) {
+      const st = getChapterState(chapId);
+      st.manuallyDone = !st.manuallyDone;
+      if (st.manuallyDone) {
+        st.summaryRead = true;
+        st.exampleDone = true;
+        recordDailyActivity();
+        showToast(`تم تسجيل شابتر ${String(chapId).padStart(2, '0')} كمنجز`);
+      } else {
+        showToast(`تمت إعادة الشابتر لقيد الدراسة`);
+      }
+      renderOverview();
+      saveState();
+    }
+
+    // =========================================================================
+    // 4. CHAPTER STUDY WORKSPACE
+    // =========================================================================
+    function renderChapterWorkspace(chapId) {
+      const chap = CHAPTERS_DATA.find(c => c.id === chapId) || CHAPTERS_DATA[0];
+      appState.currentChapterId = chap.id;
+      const st = getChapterState(chap.id);
+      const pct = computeChapterPct(chap);
+
+      const badgeEl = document.getElementById('chap-badge');
+      const breadEl = document.getElementById('chap-breadcrumb');
+      const titleEl = document.getElementById('chap-title');
+      const pctTextEl = document.getElementById('chap-progress-text');
+      const pctBarEl = document.getElementById('chap-progress-bar');
+      const doneBtn = document.getElementById('chap-complete-btn');
+      const prevBtn = document.getElementById('chap-prev-btn');
+      const nextBtn = document.getElementById('chap-next-btn');
+      const summaryEl = document.getElementById('chap-summary-body');
+      const diagramEl = document.getElementById('chap-diagram-wrap');
+      const exGivenEl = document.getElementById('chap-example-given');
+      const exStepsEl = document.getElementById('chap-example-steps');
+      const exAnsEl = document.getElementById('chap-example-answer');
+      const readBtn = document.getElementById('chap-mark-read-btn');
+      const exBtn = document.getElementById('chap-mark-ex-btn');
+
+      if (badgeEl) badgeEl.textContent = `شابتر ${String(chap.id).padStart(2, '0')}`;
+      if (breadEl) breadEl.textContent = UNIT_LABELS[chap.unit];
+      if (titleEl) titleEl.textContent = chap.title;
+      if (pctTextEl) pctTextEl.textContent = `${pct}%`;
+      if (pctBarEl) {
+        pctBarEl.style.width = `${pct}%`;
+        pctBarEl.classList.toggle('is-done', pct === 100);
+      }
+      if (doneBtn) {
+        doneBtn.textContent = st.manuallyDone || pct === 100 ? `منجز بالكامل ✓` : `تحديد الشابتر كمنجز`;
+      }
+      if (prevBtn) prevBtn.disabled = chap.id <= 1;
+      if (nextBtn) nextBtn.disabled = chap.id >= CHAPTERS_DATA.length;
+
+      if (summaryEl) summaryEl.innerHTML = chap.summaryHtml;
+      if (diagramEl) {
+        if (chap.diagramSvg) {
+          diagramEl.innerHTML = chap.diagramSvg;
+          diagramEl.classList.remove('hidden');
+        } else {
+          diagramEl.innerHTML = ``;
+          diagramEl.classList.add('hidden');
+        }
+      }
+
+      if (readBtn) {
+        readBtn.className = st.summaryRead ? `btn btn-accent btn-sm` : `btn btn-sm`;
+        readBtn.textContent = st.summaryRead ? `تمت قراءة الملخص ✓` : `تحديد الملخص كمقروء`;
+      }
+      if (exBtn) {
+        exBtn.className = st.exampleDone ? `btn btn-accent btn-sm` : `btn btn-sm`;
+        exBtn.textContent = st.exampleDone ? `تمت مراجعة المثال ✓` : `تحديد المثال كمراجع`;
+      }
+
+      if (exGivenEl) exGivenEl.innerHTML = `<p style="margin:0;"><strong>المعطيات:</strong> ${chap.example.given}</p>`;
+      if (exStepsEl) {
+        exStepsEl.innerHTML = `<strong>خطوات الحل:</strong>` + chap.example.steps.map(s => `<div>${s}</div>`).join('');
+        exStepsEl.classList.toggle('hidden', !appState.exampleVisible);
+      }
+      if (exAnsEl) {
+        exAnsEl.innerHTML = `<strong>الخلاصة:</strong> ${chap.example.answer}`;
+        exAnsEl.classList.toggle('hidden', !appState.exampleVisible);
+      }
+
+      renderChapterQuiz(chap);
+    }
+
+    function renderChapterQuiz(chap) {
+      const listEl = document.getElementById('chap-quiz-list');
+      const scoreEl = document.getElementById('chap-quiz-score');
+      if (!listEl) return;
+
+      const st = getChapterState(chap.id);
+      let correctCount = 0;
+
+      listEl.innerHTML = chap.quiz.map((item, qIdx) => {
+        const chosen = st.quizAnswers[item.id];
+        const isAnswered = typeof chosen === 'number';
+        if (isAnswered && chosen === item.correct) correctCount += 1;
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let cls = `quiz-option-btn`;
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" data-chap="${chap.id}" data-qid="${item.id}" data-oidx="${oIdx}" onclick="answerChapterQuestion(Number(this.dataset.chap), this.dataset.qid, Number(this.dataset.oidx))">
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = isAnswered
+          ? `<div class="feedback-note ${chosen === item.correct ? 'is-positive' : 'is-error'}">
+               <strong>${chosen === item.correct ? 'إجابة صحيحة:' : 'إجابة خاطئة — حُفظت في سجل الأخطاء:'}</strong> ${item.exp}
+             </div>`
+          : ``;
+
+        return `
+          <div class="quiz-card">
+            <div style="display:flex; justify-content:space-between; gap:var(--space-xs);">
+              <span class="index-num">س${qIdx + 1}</span>
+            </div>
+            <p style="margin:0; font-weight:600;">${item.q}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      if (scoreEl) {
+        scoreEl.textContent = `${correctCount} / ${chap.quiz.length}`;
+      }
+    }
+
+    function answerChapterQuestion(chapId, qId, optionIdx) {
+      const chap = CHAPTERS_DATA.find(c => c.id === chapId);
+      if (!chap) return;
+      const qObj = chap.quiz.find(q => q.id === qId);
+      if (!qObj) return;
+
+      const st = getChapterState(chapId);
+      st.quizAnswers[qId] = optionIdx;
+      recordDailyActivity();
+
+      if (optionIdx !== qObj.correct) {
+        saveMistake({
+          id: qObj.id,
+          chapterId: chap.id,
+          chapterTitle: chap.title,
+          unit: chap.unit,
+          q: qObj.q,
+          options: qObj.options,
+          correct: qObj.correct,
+          chosen: optionIdx,
+          exp: qObj.exp
+        });
+      }
+
+      renderChapterWorkspace(chapId);
+      renderKPIs();
+      saveState();
+    }
+
+    function toggleStepFlag(flagName) {
+      const st = getChapterState(appState.currentChapterId);
+      st[flagName] = !st[flagName];
+      if (st[flagName]) recordDailyActivity();
+      renderChapterWorkspace(appState.currentChapterId);
+      renderKPIs();
+      saveState();
+    }
+
+    function toggleCurrentChapterDone() {
+      const st = getChapterState(appState.currentChapterId);
+      st.manuallyDone = !st.manuallyDone;
+      if (st.manuallyDone) {
+        st.summaryRead = true;
+        st.exampleDone = true;
+        recordDailyActivity();
+        showToast(`أحسنتِ! تم تسجيل الشابتر كمنجز`);
+      }
+      renderChapterWorkspace(appState.currentChapterId);
+      renderKPIs();
+      saveState();
+    }
+
+    function toggleExampleSteps() {
+      appState.exampleVisible = !appState.exampleVisible;
+      const stepsEl = document.getElementById('chap-example-steps');
+      const ansEl = document.getElementById('chap-example-answer');
+      if (stepsEl) stepsEl.classList.toggle('hidden', !appState.exampleVisible);
+      if (ansEl) ansEl.classList.toggle('hidden', !appState.exampleVisible);
+      saveState();
+    }
+
+    function navigateChapter(delta) {
+      const nextId = Math.max(1, Math.min(CHAPTERS_DATA.length, appState.currentChapterId + delta));
+      renderChapterWorkspace(nextId);
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. MISTAKE TRACKING & REVIEW BANK
+    // =========================================================================
+    function saveMistake(entry) {
+      const existingIdx = appState.mistakes.findIndex(m => m.id === entry.id);
+      const record = {
+        id: entry.id,
+        chapterId: entry.chapterId,
+        chapterTitle: entry.chapterTitle,
+        unit: entry.unit,
+        q: entry.q,
+        options: entry.options,
+        correct: entry.correct,
+        chosen: entry.chosen,
+        exp: entry.exp,
+        savedAt: getTodayDateStr()
+      };
+      if (existingIdx >= 0) {
+        appState.mistakes[existingIdx] = record;
+      } else {
+        appState.mistakes.unshift(record);
+      }
+    }
+
+    function renderMistakesView() {
+      const listEl = document.getElementById('mistakes-list');
+      const emptyEl = document.getElementById('mistakes-empty-state');
+      const filterEl = document.getElementById('mistakes-filter-select');
+      const clearBtn = document.getElementById('mistakes-clear-btn');
+      if (!listEl || !emptyEl) return;
+
+      const unitFilter = filterEl ? filterEl.value : `all`;
+      const filtered = appState.mistakes.filter(m => unitFilter === 'all' || m.unit === unitFilter);
+
+      if (clearBtn) clearBtn.disabled = appState.mistakes.length === 0;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = ``;
+        emptyEl.classList.remove('hidden');
+        renderKPIs();
+        refreshIcons();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map(m => {
+        const optsHtml = m.options.map((opt, idx) => `
+          <button type="button" class="quiz-option-btn" data-mid="${m.id}" data-oidx="${idx}" onclick="retryMistakeQuestion(this, this.dataset.mid, Number(this.dataset.oidx))">
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        return `
+          <article class="mistake-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <span class="chip-amber">شابتر ${String(m.chapterId).padStart(2, '0')} — ${UNIT_LABELS[m.unit]}</span>
+              <span class="dossier-meta">تاريخ التسجيل: ${m.savedAt || ''}</span>
+            </div>
+            <h3 class="chapter-card-title" style="margin:0;">${m.q}</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--error);"><strong>إجابتك السابقة:</strong> ${m.options[m.chosen] || '—'}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="feedback-note is-positive hidden" data-exp-box="true">
+              <strong>الشرح:</strong> ${m.exp}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); justify-content:space-between; align-items:center;">
+              <button type="button" class="btn btn-sm" onclick="this.closest('.mistake-card').querySelector('[data-exp-box]').classList.toggle('hidden')">إظهار / إخفاء الشرح</button>
+              <button type="button" class="btn btn-accent btn-sm" data-mid="${m.id}" onclick="removeMistake(this.dataset.mid)">
+                <span>تم الفهم — إزالة من السجل</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderKPIs();
+      refreshIcons();
+    }
+
+    function retryMistakeQuestion(btnEl, mistakeId, chosenIdx) {
+      const m = appState.mistakes.find(item => item.id === mistakeId);
+      if (!m) return;
+      const card = btnEl.closest('.mistake-card');
+      if (!card) return;
+      const allBtns = card.querySelectorAll('.quiz-option-btn');
+      allBtns.forEach((b, idx) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (idx === m.correct) b.classList.add('is-correct');
+        else if (idx === chosenIdx) b.classList.add('is-wrong');
+      });
+      const expBox = card.querySelector('[data-exp-box]');
+      if (expBox) expBox.classList.remove('hidden');
+
+      recordDailyActivity();
+      if (chosenIdx === m.correct) {
+        showToast(`إجابة صحيحة! يمكنك إزالة السؤال من سجل الأخطاء عند التأكد من إتقانه.`);
+      } else {
+        showToast(`راجعي الشرح أعلاه ثم أعيدي المحاولة.`);
+      }
+      saveState();
+    }
+
+    function removeMistake(mistakeId) {
+      appState.mistakes = appState.mistakes.filter(m => m.id !== mistakeId);
+      renderMistakesView();
+      saveState();
+      showToast(`تمت إزالة السؤال من سجل الأخطاء`);
+    }
+
+    function clearAllMistakes(btn) {
+      const labelSpan = btn.querySelector('span');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        if (labelSpan) labelSpan.textContent = `اضغطي مرة أخرى لتأكيد المسح`;
+        window.setTimeout(() => {
+          btn.dataset.armed = 'false';
+          if (labelSpan) labelSpan.textContent = `مسح سجل الأخطاء`;
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      if (labelSpan) labelSpan.textContent = `مسح سجل الأخطاء`;
+      appState.mistakes = [];
+      renderMistakesView();
+      saveState();
+      showToast(`تم مسح سجل الأخطاء بالكامل`);
+    }
+
+    // =========================================================================
+    // 6. COMPREHENSIVE PRACTICE EXAM
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startComprehensiveExam() {
+      const unitSelect = document.getElementById('exam-unit-select');
+      const countSelect = document.getElementById('exam-count-select');
+      const activePanel = document.getElementById('exam-active-panel');
+      const resultsPanel = document.getElementById('exam-results-panel');
+
+      const unitVal = unitSelect ? unitSelect.value : `all`;
+      const requestedCount = Number(countSelect ? countSelect.value : 20);
+
+      let pool = [];
+      if (unitVal === 'mistakes') {
+        pool = appState.mistakes.map(m => ({
+          id: m.id,
+          chapterId: m.chapterId,
+          chapterTitle: m.chapterTitle,
+          unit: m.unit,
+          q: m.q,
+          options: m.options,
+          correct: m.correct,
+          exp: m.exp
+        }));
+      } else if (unitVal === 'all') {
+        pool = ALL_EXAM_QUESTIONS.slice();
+      } else {
+        pool = ALL_EXAM_QUESTIONS.filter(q => q.unit === unitVal);
+      }
+
+      if (pool.length === 0) {
+        showToast(unitVal === 'mistakes' ? `لا توجد أخطاء محفوظة حالياً للاختبار فيها` : `لا توجد أسئلة متاحة لهذا المحور`);
+        return;
+      }
+
+      const selected = shuffleArray(pool).slice(0, Math.min(requestedCount, pool.length));
+      currentExamSession = {
+        questions: selected,
+        index: 0,
+        answers: []
+      };
+
+      if (resultsPanel) resultsPanel.classList.add('hidden');
+      if (activePanel) activePanel.classList.remove('hidden');
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      if (!currentExamSession) return;
+      const qBox = document.getElementById('exam-question-box');
+      const labelEl = document.getElementById('exam-progress-label');
+      const barEl = document.getElementById('exam-progress-bar');
+      if (!qBox) return;
+
+      const { questions, index } = currentExamSession;
+      const total = questions.length;
+      const item = questions[index];
+
+      if (labelEl) labelEl.textContent = `السؤال ${index + 1} من ${total}`;
+      if (barEl) barEl.style.width = `${Math.round((index / total) * 100)}%`;
+
+      const chosen = currentExamSession.answers[index];
+      const isAnswered = typeof chosen === 'number';
+
+      const optsHtml = item.options.map((opt, idx) => {
+        let cls = `quiz-option-btn`;
+        if (isAnswered) {
+          if (idx === item.correct) cls += ` is-correct`;
+          else if (idx === chosen) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" data-oidx="${idx}" ${isAnswered ? 'disabled' : ''} onclick="submitExamChoice(Number(this.dataset.oidx))">
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackHtml = isAnswered
+        ? `<div class="feedback-note ${chosen === item.correct ? 'is-positive' : 'is-error'}">
+             <strong>${chosen === item.correct ? 'أحسنتِ! إجابة صحيحة:' : 'إجابة خاطئة (حُفظت في سجل الأخطاء):'}</strong> ${item.exp}
+           </div>
+           <div style="display:flex; justify-content:flex-end;">
+             <button type="button" class="btn btn-primary" onclick="advanceExam()">
+               <span>${index + 1 < total ? 'السؤال التالي' : 'عرض النتيجة النهائية'}</span>
+             </button>
+           </div>`
+        : ``;
+
+      qBox.innerHTML = `
+        <div style="display:grid; gap:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <span class="chip-slate">شابتر ${String(item.chapterId).padStart(2, '0')}</span>
+            <span class="dossier-meta">${item.chapterTitle}</span>
+          </div>
+          <h3 class="section-heading" style="margin:0;">${item.q}</h3>
+          <div class="quiz-options">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function submitExamChoice(optionIdx) {
+      if (!currentExamSession) return;
+      const { questions, index } = currentExamSession;
+      if (typeof currentExamSession.answers[index] === 'number') return;
+
+      const item = questions[index];
+      currentExamSession.answers[index] = optionIdx;
+      recordDailyActivity();
+
+      if (optionIdx !== item.correct) {
+        saveMistake({
+          id: item.id,
+          chapterId: item.chapterId,
+          chapterTitle: item.chapterTitle,
+          unit: item.unit,
+          q: item.q,
+          options: item.options,
+          correct: item.correct,
+          chosen: optionIdx,
+          exp: item.exp
+        });
+      }
+
+      renderExamQuestion();
+      renderKPIs();
+      saveState();
+    }
+
+    function advanceExam() {
+      if (!currentExamSession) return;
+      if (currentExamSession.index + 1 < currentExamSession.questions.length) {
+        currentExamSession.index += 1;
+        renderExamQuestion();
+      } else {
+        finishComprehensiveExam();
+      }
+    }
+
+    function finishComprehensiveExam() {
+      if (!currentExamSession) return;
+      const activePanel = document.getElementById('exam-active-panel');
+      const resultsPanel = document.getElementById('exam-results-panel');
+      const scoreEl = document.getElementById('exam-final-score');
+      const reviewEl = document.getElementById('exam-review-list');
+
+      if (activePanel) activePanel.classList.add('hidden');
+      if (resultsPanel) resultsPanel.classList.remove('hidden');
+
+      const { questions, answers } = currentExamSession;
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (answers[idx] === q.correct) correctCount += 1;
+      });
+      const pct = Math.round((correctCount / questions.length) * 100);
+
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${questions.length} (${pct}%)`;
+      if (reviewEl) {
+        reviewEl.innerHTML = questions.map((q, idx) => {
+          const isOk = answers[idx] === q.correct;
+          return `
+            <div class="quiz-card" style="border-right: 4px solid ${isOk ? 'var(--positive)' : 'var(--error)'};">
+              <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+                <span class="${isOk ? 'chip-pine' : 'chip-amber'}">${isOk ? 'صحيحة' : 'خاطئة — محفوظة للمراجعة'}</span>
+                <span class="dossier-meta">شابتر ${String(q.chapterId).padStart(2, '0')}</span>
+              </div>
+              <p style="margin:0; font-weight:600;">${q.q}</p>
+              <p style="margin:0; font-size:0.88rem;"><strong>إجابتك:</strong> ${q.options[answers[idx]] || '—'} | <strong>الصحيحة:</strong> ${q.options[q.correct]}</p>
+              <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);">${q.exp}</p>
+            </div>
+          `;
+        }).join('');
+      }
+      renderKPIs();
+      saveState();
+    }
+
+    // =========================================================================
+    // 7. RESET & INIT
+    // =========================================================================
+    function handleResetProgress(btn) {
+      const labelSpan = btn.querySelector('span');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        if (labelSpan) labelSpan.textContent = `تأكيد إعادة الضبط؟`;
+        window.setTimeout(() => {
+          btn.dataset.armed = 'false';
+          if (labelSpan) labelSpan.textContent = `إعادة ضبط التقدم`;
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      if (labelSpan) labelSpan.textContent = `إعادة ضبط التقدم`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      currentExamSession = null;
+      switchView('overview');
+      saveState();
+      showToast(`تمت إعادة ضبط جميع البيانات والتقدم`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      await loadState();
+      const targetView = ['overview', 'chapter', 'exam', 'mistakes'].includes(appState.activeView)
+        ? appState.activeView
+        : 'overview';
+      switchView(targetView);
+      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
